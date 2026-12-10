@@ -1,0 +1,10 @@
+app/target/
+app/data/
+*.mv.db
+*.trace.db
+.env
+.env.*
+!.env.example
+node_modules/
+app/tests-e2e/test-results/
+app/tests-e2e/playwright-report/

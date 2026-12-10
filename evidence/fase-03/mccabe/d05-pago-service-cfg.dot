@@ -1,0 +1,29 @@
+digraph PagoService_registrarPago {
+    rankdir=TB;
+    node [shape=box, fontname="Sans", fontsize=11];
+    edge [fontname="Sans", fontsize=10];
+
+    inicio [label="Inicio", shape=ellipse];
+    id [label="¿Alquiler sin ID?", shape=diamond];
+    invalido [label="Rechazar ID inválido"];
+    carga [label="Validar monto, bloquear alquiler y calcular deuda"];
+    saldo [label="¿Deuda igual a cero?", shape=diamond];
+    saldado [label="Rechazar pago sobre saldo cero"];
+    monto [label="¿Monto superior a la deuda?", shape=diamond];
+    sobrepago [label="Rechazar sobrepago"];
+    guardar [label="Validar observación y guardar pago"];
+    fin [label="Salida", shape=ellipse];
+
+    inicio -> id;
+    id -> invalido [label="Sí"];
+    id -> carga [label="No"];
+    invalido -> fin;
+    carga -> saldo;
+    saldo -> saldado [label="Sí"];
+    saldo -> monto [label="No"];
+    saldado -> fin;
+    monto -> sobrepago [label="Sí"];
+    monto -> guardar [label="No"];
+    sobrepago -> fin;
+    guardar -> fin;
+}

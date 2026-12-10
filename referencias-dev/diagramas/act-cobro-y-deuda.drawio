@@ -1,0 +1,139 @@
+<mxfile host="app.diagrams.net" version="26.0.0" compressed="false">
+  <diagram id="page-act-Cobro-de-alquiler-y-consulta-de-deuda" name="act · Cobro de alquiler y consulta de deuda">
+    <mxGraphModel dx="0" dy="0" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1190" pageHeight="1050" math="0" shadow="0" background="#ffffff">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="act · Cobro de alquiler y consulta de deuda" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#17212b;fontFamily=Arial;fontSize=22;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="30" y="22" width="1130" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="subtitle" value="CUC-04 / CUC-05 | dos flujos, resultados diferenciados" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#48545f;fontFamily=Arial;fontSize=13;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="30" y="56" width="1130" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="header-line" value="" style="endArrow=none;strokeColor=#b7bec5;strokeWidth=1.2;html=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="30" y="87" as="sourcePoint"/>
+            <mxPoint x="1160" y="87" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lane2-est" value="Estudiante" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;swimlane;horizontal=1;startSize=38;fontStyle=1;fontSize=14;fillColor=#f2f4f6;swimlaneFillColor=#ffffff;container=1;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="30" y="106" width="320" height="910" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane2-enc" value="Encargado de Casilleros" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;swimlane;horizontal=1;startSize=38;fontStyle=1;fontSize=14;fillColor=#f2f4f6;swimlaneFillColor=#ffffff;container=1;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="350" y="106" width="810" height="910" as="geometry"/>
+        </mxCell>
+        <mxCell id="a2-init" value="" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;ellipse;fillColor=#000000;" vertex="1" parent="lane2-est">
+          <mxGeometry x="150.0" y="59.0" width="20" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="a2-sol" value="Presentar abono o solicitar&#10;consulta de deuda" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;rounded=1;arcSize=25;fillColor=#ffffff;fontSize=14;fontStyle=0;align=center;" vertex="1" parent="lane2-est">
+          <mxGeometry x="30.0" y="101.0" width="260" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="a2-id" value="Localizar estudiante&#10;y alquiler" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;rounded=1;arcSize=25;fillColor=#ffffff;fontSize=14;fontStyle=0;align=center;" vertex="1" parent="lane2-enc">
+          <mxGeometry x="80.0" y="101.0" width="270" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="a2-d1" value="" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;rhombus;" vertex="1" parent="lane2-enc">
+          <mxGeometry x="199.0" y="194.0" width="32" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="a2-cons" value="Calcular deuda pendiente&#10;(importe − suma de pagos)" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;rounded=1;arcSize=25;fillColor=#ffffff;fontSize=14;fontStyle=0;align=center;" vertex="1" parent="lane2-enc">
+          <mxGeometry x="488.0" y="181.0" width="284" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="a2-val" value="Validar alquiler vigente y monto:&#10;positivo, hasta 2 decimales,&#10;no superior al saldo" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;rounded=1;arcSize=25;fillColor=#ffffff;fontSize=14;fontStyle=0;align=center;" vertex="1" parent="lane2-enc">
+          <mxGeometry x="70.0" y="284.0" width="290" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="a2-d2" value="" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;rhombus;" vertex="1" parent="lane2-enc">
+          <mxGeometry x="199.0" y="397.0" width="32" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="a2-rej" value="Rechazar pago sin alterar&#10;el saldo pendiente" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;rounded=1;arcSize=25;fillColor=#ffffff;fontSize=14;fontStyle=0;align=center;" vertex="1" parent="lane2-enc">
+          <mxGeometry x="488.0" y="384.0" width="284" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="a2-end2" value="" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;shape=endState;fillColor=#000000;" vertex="1" parent="lane2-enc">
+          <mxGeometry x="617.0" y="474.0" width="26" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="a2-reg" value="Registrar pago inmutable&#10;y actualizar saldo" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;rounded=1;arcSize=25;fillColor=#ffffff;fontSize=14;fontStyle=0;align=center;" vertex="1" parent="lane2-enc">
+          <mxGeometry x="80.0" y="494.0" width="270" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="a2-com-pago" value="Entregar comprobante&#10;y saldo actualizado" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;rounded=1;arcSize=25;fillColor=#ffffff;fontSize=14;fontStyle=0;align=center;" vertex="1" parent="lane2-enc">
+          <mxGeometry x="80.0" y="595.0" width="270" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="a2-com-deuda" value="Comunicar detalle&#10;de deuda exacta" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;rounded=1;arcSize=25;fillColor=#ffffff;fontSize=14;fontStyle=0;align=center;" vertex="1" parent="lane2-enc">
+          <mxGeometry x="488.0" y="284.0" width="284" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="a2-rec-pago" value="Recibir comprobante&#10;y saldo" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;rounded=1;arcSize=25;fillColor=#ffffff;fontSize=14;fontStyle=0;align=center;" vertex="1" parent="lane2-est">
+          <mxGeometry x="30.0" y="595.0" width="260" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="a2-rec-deuda" value="Recibir estado&#10;de deuda" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;rounded=1;arcSize=25;fillColor=#ffffff;fontSize=14;fontStyle=0;align=center;" vertex="1" parent="lane2-est">
+          <mxGeometry x="30.0" y="718.0" width="260" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="a2-m1" value="" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;rhombus;" vertex="1" parent="lane2-est">
+          <mxGeometry x="144.0" y="804.0" width="32" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="a2-end1" value="" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;shape=endState;fillColor=#000000;" vertex="1" parent="lane2-est">
+          <mxGeometry x="147.0" y="863.0" width="26" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge1" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#222222;strokeWidth=1.3;exitX=0.5;exitY=1;entryX=0.5;entryY=0;endArrow=classic;endFill=1;" edge="1" parent="1" source="a2-init" target="a2-sol">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge2" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#222222;strokeWidth=1.3;exitX=0.5;exitY=1;entryX=0.5;entryY=0;endArrow=classic;endFill=1;" edge="1" parent="1" source="a2-id" target="a2-d1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge3" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#222222;strokeWidth=1.3;exitX=0.5;exitY=1;entryX=0.5;entryY=0;endArrow=classic;endFill=1;" edge="1" parent="1" source="a2-val" target="a2-d2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge4" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#222222;strokeWidth=1.3;exitX=0.5;exitY=1;entryX=0.5;entryY=0;endArrow=classic;endFill=1;" edge="1" parent="1" source="a2-rej" target="a2-end2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge5" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#222222;strokeWidth=1.3;exitX=0.5;exitY=1;entryX=0.5;entryY=0;endArrow=classic;endFill=1;" edge="1" parent="1" source="a2-reg" target="a2-com-pago">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge6" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#222222;strokeWidth=1.3;exitX=0.5;exitY=1;entryX=0.5;entryY=0;endArrow=classic;endFill=1;" edge="1" parent="1" source="a2-cons" target="a2-com-deuda">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge7" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#222222;strokeWidth=1.3;exitX=0.5;exitY=1;entryX=0.5;entryY=0;endArrow=classic;endFill=1;" edge="1" parent="1" source="a2-rec-deuda" target="a2-m1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge8" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#222222;strokeWidth=1.3;exitX=0.5;exitY=1;entryX=0.5;entryY=0;endArrow=classic;endFill=1;" edge="1" parent="1" source="a2-m1" target="a2-end1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge9" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#222222;strokeWidth=1.3;exitX=1;exitY=0.5;entryX=0;entryY=0.5;endArrow=classic;endFill=1;" edge="1" parent="1" source="a2-sol" target="a2-id">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge10" value="[consulta de deuda]" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#222222;strokeWidth=1.3;exitX=1;exitY=0.5;entryX=0;entryY=0.5;endArrow=classic;endFill=1;" edge="1" parent="1" source="a2-d1" target="a2-cons">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="738" y="316"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge11" value="[registro de pago]" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#222222;strokeWidth=1.3;exitX=0.5;exitY=1;entryX=0.5;entryY=0;endArrow=classic;endFill=1;" edge="1" parent="1" source="a2-d1" target="a2-val">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge12" value="[monto inválido]" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#222222;strokeWidth=1.3;exitX=1;exitY=0.5;entryX=0;entryY=0.5;endArrow=classic;endFill=1;" edge="1" parent="1" source="a2-d2" target="a2-rej">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge13" value="[monto válido]" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#222222;strokeWidth=1.3;exitX=0.5;exitY=1;entryX=0.5;entryY=0;endArrow=classic;endFill=1;" edge="1" parent="1" source="a2-d2" target="a2-reg">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge14" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#222222;strokeWidth=1.3;exitX=0;exitY=0.5;entryX=1;entryY=0.5;endArrow=classic;endFill=1;" edge="1" parent="1" source="a2-com-pago" target="a2-rec-pago">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge15" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#222222;strokeWidth=1.3;exitX=1;exitY=0.5;entryX=1;entryY=0.5;endArrow=classic;endFill=1;" edge="1" parent="1" source="a2-com-deuda" target="a2-rec-deuda">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1143" y="419"/>
+              <mxPoint x="1143" y="853"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge16" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#222222;strokeWidth=1.3;exitX=0.5;exitY=1;entryX=0;entryY=0.5;endArrow=classic;endFill=1;" edge="1" parent="1" source="a2-rec-pago" target="a2-m1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="190" y="782"/>
+              <mxPoint x="45" y="782"/>
+              <mxPoint x="45" y="926"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

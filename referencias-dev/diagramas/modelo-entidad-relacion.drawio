@@ -1,0 +1,253 @@
+<mxfile host="app.diagrams.net" version="26.0.0" compressed="false">
+  <diagram id="page-Modelo-entidad-relación" name="Modelo entidad–relación">
+    <mxGraphModel dx="0" dy="0" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1070" pageHeight="625" math="0" shadow="0" background="#ffffff">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="Modelo entidad–relación" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#17212b;fontFamily=Arial;fontSize=22;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="30" y="22" width="1010" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="subtitle" value="LockerControl QSA · Vista lógica simplificada" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#48545f;fontFamily=Arial;fontSize=13;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="30" y="56" width="1010" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="header-line" value="" style="endArrow=none;strokeColor=#b7bec5;strokeWidth=1.2;html=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="30" y="87" as="sourcePoint"/>
+            <mxPoint x="1040" y="87" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-estudiantes" value="estudiantes" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;shape=table;startSize=34;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=1;resizeLast=1;fontStyle=1;fillColor=#f2f4f6;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="35" y="125" width="245" height="109" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl-estudiantes-r0" value="" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;collapsible=0;top=0;left=0;right=0;bottom=1;" vertex="1" parent="tbl-estudiantes">
+          <mxGeometry x="0" y="34" width="245" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl-estudiantes-r0-key" value="PK" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=center;fontSize=13;spacingLeft=5;" vertex="1" parent="tbl-estudiantes-r0">
+          <mxGeometry x="0" y="0" width="43" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl-estudiantes-r0-field" value="id" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=0;align=left;fontSize=13;spacingLeft=5;" vertex="1" parent="tbl-estudiantes-r0">
+          <mxGeometry x="43" y="0" width="202" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl-estudiantes-r1" value="" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;collapsible=0;top=0;left=0;right=0;bottom=1;" vertex="1" parent="tbl-estudiantes">
+          <mxGeometry x="0" y="59" width="245" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl-estudiantes-r1-key" value="UQ" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=center;fontSize=13;spacingLeft=5;" vertex="1" parent="tbl-estudiantes-r1">
+          <mxGeometry x="0" y="0" width="43" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl-estudiantes-r1-field" value="codigo_estudiante" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=0;align=left;fontSize=13;spacingLeft=5;" vertex="1" parent="tbl-estudiantes-r1">
+          <mxGeometry x="43" y="0" width="202" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl-estudiantes-r2" value="" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;collapsible=0;top=0;left=0;right=0;bottom=1;" vertex="1" parent="tbl-estudiantes">
+          <mxGeometry x="0" y="84" width="245" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl-estudiantes-r2-key" value="" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=center;fontSize=13;spacingLeft=5;" vertex="1" parent="tbl-estudiantes-r2">
+          <mxGeometry x="0" y="0" width="43" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl-estudiantes-r2-field" value="nombre_completo" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=0;align=left;fontSize=13;spacingLeft=5;" vertex="1" parent="tbl-estudiantes-r2">
+          <mxGeometry x="43" y="0" width="202" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl-casilleros" value="casilleros" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;shape=table;startSize=34;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=1;resizeLast=1;fontStyle=1;fillColor=#f2f4f6;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="35" y="337" width="245" height="134" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl-casilleros-r0" value="" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;collapsible=0;top=0;left=0;right=0;bottom=1;" vertex="1" parent="tbl-casilleros">
+          <mxGeometry x="0" y="34" width="245" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl-casilleros-r0-key" value="PK" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=center;fontSize=13;spacingLeft=5;" vertex="1" parent="tbl-casilleros-r0">
+          <mxGeometry x="0" y="0" width="43" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl-casilleros-r0-field" value="id" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=0;align=left;fontSize=13;spacingLeft=5;" vertex="1" parent="tbl-casilleros-r0">
+          <mxGeometry x="43" y="0" width="202" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl-casilleros-r1" value="" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;collapsible=0;top=0;left=0;right=0;bottom=1;" vertex="1" parent="tbl-casilleros">
+          <mxGeometry x="0" y="59" width="245" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl-casilleros-r1-key" value="UQ" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=center;fontSize=13;spacingLeft=5;" vertex="1" parent="tbl-casilleros-r1">
+          <mxGeometry x="0" y="0" width="43" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl-casilleros-r1-field" value="codigo" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=0;align=left;fontSize=13;spacingLeft=5;" vertex="1" parent="tbl-casilleros-r1">
+          <mxGeometry x="43" y="0" width="202" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl-casilleros-r2" value="" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;collapsible=0;top=0;left=0;right=0;bottom=1;" vertex="1" parent="tbl-casilleros">
+          <mxGeometry x="0" y="84" width="245" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl-casilleros-r2-key" value="" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=center;fontSize=13;spacingLeft=5;" vertex="1" parent="tbl-casilleros-r2">
+          <mxGeometry x="0" y="0" width="43" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl-casilleros-r2-field" value="ubicacion" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=0;align=left;fontSize=13;spacingLeft=5;" vertex="1" parent="tbl-casilleros-r2">
+          <mxGeometry x="43" y="0" width="202" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl-casilleros-r3" value="" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;collapsible=0;top=0;left=0;right=0;bottom=1;" vertex="1" parent="tbl-casilleros">
+          <mxGeometry x="0" y="109" width="245" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl-casilleros-r3-key" value="" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=center;fontSize=13;spacingLeft=5;" vertex="1" parent="tbl-casilleros-r3">
+          <mxGeometry x="0" y="0" width="43" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl-casilleros-r3-field" value="estado" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=0;align=left;fontSize=13;spacingLeft=5;" vertex="1" parent="tbl-casilleros-r3">
+          <mxGeometry x="43" y="0" width="202" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl-alquileres" value="alquileres" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;shape=table;startSize=34;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=1;resizeLast=1;fontStyle=1;fillColor=#f2f4f6;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="395" y="195" width="260" height="209" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl-alquileres-r0" value="" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;collapsible=0;top=0;left=0;right=0;bottom=1;" vertex="1" parent="tbl-alquileres">
+          <mxGeometry x="0" y="34" width="260" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl-alquileres-r0-key" value="PK" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=center;fontSize=13;spacingLeft=5;" vertex="1" parent="tbl-alquileres-r0">
+          <mxGeometry x="0" y="0" width="43" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl-alquileres-r0-field" value="id" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=0;align=left;fontSize=13;spacingLeft=5;" vertex="1" parent="tbl-alquileres-r0">
+          <mxGeometry x="43" y="0" width="217" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl-alquileres-r1" value="" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;collapsible=0;top=0;left=0;right=0;bottom=1;" vertex="1" parent="tbl-alquileres">
+          <mxGeometry x="0" y="59" width="260" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl-alquileres-r1-key" value="FK" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=center;fontSize=13;spacingLeft=5;" vertex="1" parent="tbl-alquileres-r1">
+          <mxGeometry x="0" y="0" width="43" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl-alquileres-r1-field" value="estudiante_id" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=0;align=left;fontSize=13;spacingLeft=5;" vertex="1" parent="tbl-alquileres-r1">
+          <mxGeometry x="43" y="0" width="217" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl-alquileres-r2" value="" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;collapsible=0;top=0;left=0;right=0;bottom=1;" vertex="1" parent="tbl-alquileres">
+          <mxGeometry x="0" y="84" width="260" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl-alquileres-r2-key" value="FK" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=center;fontSize=13;spacingLeft=5;" vertex="1" parent="tbl-alquileres-r2">
+          <mxGeometry x="0" y="0" width="43" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl-alquileres-r2-field" value="casillero_id" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=0;align=left;fontSize=13;spacingLeft=5;" vertex="1" parent="tbl-alquileres-r2">
+          <mxGeometry x="43" y="0" width="217" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl-alquileres-r3" value="" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;collapsible=0;top=0;left=0;right=0;bottom=1;" vertex="1" parent="tbl-alquileres">
+          <mxGeometry x="0" y="109" width="260" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl-alquileres-r3-key" value="" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=center;fontSize=13;spacingLeft=5;" vertex="1" parent="tbl-alquileres-r3">
+          <mxGeometry x="0" y="0" width="43" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl-alquileres-r3-field" value="fecha_inicio" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=0;align=left;fontSize=13;spacingLeft=5;" vertex="1" parent="tbl-alquileres-r3">
+          <mxGeometry x="43" y="0" width="217" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl-alquileres-r4" value="" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;collapsible=0;top=0;left=0;right=0;bottom=1;" vertex="1" parent="tbl-alquileres">
+          <mxGeometry x="0" y="134" width="260" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl-alquileres-r4-key" value="" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=center;fontSize=13;spacingLeft=5;" vertex="1" parent="tbl-alquileres-r4">
+          <mxGeometry x="0" y="0" width="43" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl-alquileres-r4-field" value="fecha_fin" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=0;align=left;fontSize=13;spacingLeft=5;" vertex="1" parent="tbl-alquileres-r4">
+          <mxGeometry x="43" y="0" width="217" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl-alquileres-r5" value="" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;collapsible=0;top=0;left=0;right=0;bottom=1;" vertex="1" parent="tbl-alquileres">
+          <mxGeometry x="0" y="159" width="260" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl-alquileres-r5-key" value="" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=center;fontSize=13;spacingLeft=5;" vertex="1" parent="tbl-alquileres-r5">
+          <mxGeometry x="0" y="0" width="43" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl-alquileres-r5-field" value="importe_pactado" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=0;align=left;fontSize=13;spacingLeft=5;" vertex="1" parent="tbl-alquileres-r5">
+          <mxGeometry x="43" y="0" width="217" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl-alquileres-r6" value="" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;collapsible=0;top=0;left=0;right=0;bottom=1;" vertex="1" parent="tbl-alquileres">
+          <mxGeometry x="0" y="184" width="260" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl-alquileres-r6-key" value="" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=center;fontSize=13;spacingLeft=5;" vertex="1" parent="tbl-alquileres-r6">
+          <mxGeometry x="0" y="0" width="43" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl-alquileres-r6-field" value="estado" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=0;align=left;fontSize=13;spacingLeft=5;" vertex="1" parent="tbl-alquileres-r6">
+          <mxGeometry x="43" y="0" width="217" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl-pagos" value="pagos" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;shape=table;startSize=34;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=1;resizeLast=1;fontStyle=1;fillColor=#f2f4f6;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="770" y="225" width="265" height="134" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl-pagos-r0" value="" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;collapsible=0;top=0;left=0;right=0;bottom=1;" vertex="1" parent="tbl-pagos">
+          <mxGeometry x="0" y="34" width="265" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl-pagos-r0-key" value="PK" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=center;fontSize=13;spacingLeft=5;" vertex="1" parent="tbl-pagos-r0">
+          <mxGeometry x="0" y="0" width="43" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl-pagos-r0-field" value="id" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=0;align=left;fontSize=13;spacingLeft=5;" vertex="1" parent="tbl-pagos-r0">
+          <mxGeometry x="43" y="0" width="222" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl-pagos-r1" value="" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;collapsible=0;top=0;left=0;right=0;bottom=1;" vertex="1" parent="tbl-pagos">
+          <mxGeometry x="0" y="59" width="265" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl-pagos-r1-key" value="FK" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=center;fontSize=13;spacingLeft=5;" vertex="1" parent="tbl-pagos-r1">
+          <mxGeometry x="0" y="0" width="43" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl-pagos-r1-field" value="alquiler_id" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=0;align=left;fontSize=13;spacingLeft=5;" vertex="1" parent="tbl-pagos-r1">
+          <mxGeometry x="43" y="0" width="222" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl-pagos-r2" value="" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;collapsible=0;top=0;left=0;right=0;bottom=1;" vertex="1" parent="tbl-pagos">
+          <mxGeometry x="0" y="84" width="265" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl-pagos-r2-key" value="" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=center;fontSize=13;spacingLeft=5;" vertex="1" parent="tbl-pagos-r2">
+          <mxGeometry x="0" y="0" width="43" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl-pagos-r2-field" value="monto" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=0;align=left;fontSize=13;spacingLeft=5;" vertex="1" parent="tbl-pagos-r2">
+          <mxGeometry x="43" y="0" width="222" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl-pagos-r3" value="" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;collapsible=0;top=0;left=0;right=0;bottom=1;" vertex="1" parent="tbl-pagos">
+          <mxGeometry x="0" y="109" width="265" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl-pagos-r3-key" value="" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=center;fontSize=13;spacingLeft=5;" vertex="1" parent="tbl-pagos-r3">
+          <mxGeometry x="0" y="0" width="43" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl-pagos-r3-field" value="fecha_pago" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=0;align=left;fontSize=13;spacingLeft=5;" vertex="1" parent="tbl-pagos-r3">
+          <mxGeometry x="43" y="0" width="222" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl-usuarios" value="usuarios" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;shape=table;startSize=34;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=1;resizeLast=1;fontStyle=1;fillColor=#f2f4f6;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="770" y="445" width="265" height="109" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl-usuarios-r0" value="" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;collapsible=0;top=0;left=0;right=0;bottom=1;" vertex="1" parent="tbl-usuarios">
+          <mxGeometry x="0" y="34" width="265" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl-usuarios-r0-key" value="PK" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=center;fontSize=13;spacingLeft=5;" vertex="1" parent="tbl-usuarios-r0">
+          <mxGeometry x="0" y="0" width="43" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl-usuarios-r0-field" value="id" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=0;align=left;fontSize=13;spacingLeft=5;" vertex="1" parent="tbl-usuarios-r0">
+          <mxGeometry x="43" y="0" width="222" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl-usuarios-r1" value="" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;collapsible=0;top=0;left=0;right=0;bottom=1;" vertex="1" parent="tbl-usuarios">
+          <mxGeometry x="0" y="59" width="265" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl-usuarios-r1-key" value="UQ" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=center;fontSize=13;spacingLeft=5;" vertex="1" parent="tbl-usuarios-r1">
+          <mxGeometry x="0" y="0" width="43" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl-usuarios-r1-field" value="username" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=0;align=left;fontSize=13;spacingLeft=5;" vertex="1" parent="tbl-usuarios-r1">
+          <mxGeometry x="43" y="0" width="222" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl-usuarios-r2" value="" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;collapsible=0;top=0;left=0;right=0;bottom=1;" vertex="1" parent="tbl-usuarios">
+          <mxGeometry x="0" y="84" width="265" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl-usuarios-r2-key" value="" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=center;fontSize=13;spacingLeft=5;" vertex="1" parent="tbl-usuarios-r2">
+          <mxGeometry x="0" y="0" width="43" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl-usuarios-r2-field" value="password_hash" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=0;align=left;fontSize=13;spacingLeft=5;" vertex="1" parent="tbl-usuarios-r2">
+          <mxGeometry x="43" y="0" width="222" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge1" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#222222;strokeWidth=1.3;exitX=1;exitY=0.42660550458715596;entryX=0;entryY=0.34210526315789475;startArrow=ERmandOne;endArrow=ERzeroToMany;startSize=12;endSize=12;" edge="1" parent="1" source="tbl-estudiantes" target="tbl-alquileres">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="335" y="171.5"/>
+              <mxPoint x="335" y="266.5"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge2" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#222222;strokeWidth=1.3;exitX=1;exitY=0.34701492537313433;entryX=0;entryY=0.46172248803827753;startArrow=ERmandOne;endArrow=ERzeroToMany;startSize=12;endSize=12;" edge="1" parent="1" source="tbl-casilleros" target="tbl-alquileres">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="335" y="383.5"/>
+              <mxPoint x="335" y="291.5"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge3" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#222222;strokeWidth=1.3;exitX=1;exitY=0.22248803827751196;entryX=0;entryY=0.5335820895522388;startArrow=ERmandOne;endArrow=ERzeroToMany;startSize=12;endSize=12;" edge="1" parent="1" source="tbl-alquileres" target="tbl-pagos">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="710" y="241.5"/>
+              <mxPoint x="710" y="296.5"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend" value="PK: clave primaria    FK: clave foránea    UQ: único" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#48545f;fontFamily=Arial;fontSize=12;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="35" y="565" width="620" height="25" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

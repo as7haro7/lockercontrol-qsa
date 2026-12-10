@@ -1,0 +1,374 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-10T16:33:10Z",
+  "title": "LockerControl",
+  "extensions": {
+    "colorMeta": {
+      "accent": {
+        "role": "primary",
+        "displayName": "Azul claro",
+        "tonalRamp": [
+          "oklch(15% 0.015 218)",
+          "oklch(26% 0.029 218)",
+          "oklch(37% 0.041 218)",
+          "oklch(48% 0.051 218)",
+          "oklch(60% 0.055 218)",
+          "oklch(72% 0.046 218)",
+          "oklch(84% 0.028 218)",
+          "oklch(95% 0.009 218)"
+        ]
+      },
+      "accent-soft": {
+        "role": "primary",
+        "displayName": "Azul tenue",
+        "tonalRamp": [
+          "oklch(15% 0.006 218)",
+          "oklch(26% 0.012 218)",
+          "oklch(37% 0.017 218)",
+          "oklch(48% 0.020 218)",
+          "oklch(60% 0.022 218)",
+          "oklch(72% 0.018 218)",
+          "oklch(84% 0.011 218)",
+          "oklch(95% 0.004 218)"
+        ]
+      },
+      "focus": {
+        "role": "focus",
+        "displayName": "Azul de foco",
+        "tonalRamp": [
+          "oklch(15% 0.029 225)",
+          "oklch(26% 0.056 225)",
+          "oklch(37% 0.079 225)",
+          "oklch(48% 0.097 225)",
+          "oklch(60% 0.105 225)",
+          "oklch(72% 0.088 225)",
+          "oklch(84% 0.054 225)",
+          "oklch(95% 0.018 225)"
+        ]
+      },
+      "bg": {
+        "role": "neutral",
+        "displayName": "Gris perla",
+        "tonalRamp": [
+          "oklch(15% 0.004 225)",
+          "oklch(26% 0.008 225)",
+          "oklch(37% 0.012 225)",
+          "oklch(48% 0.015 225)",
+          "oklch(60% 0.016 225)",
+          "oklch(72% 0.013 225)",
+          "oklch(84% 0.008 225)",
+          "oklch(95% 0.003 225)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Blanco",
+        "tonalRamp": [
+          "oklch(15% 0.008 265)",
+          "oklch(26% 0.008 265)",
+          "oklch(37% 0.008 265)",
+          "oklch(48% 0.008 265)",
+          "oklch(60% 0.008 265)",
+          "oklch(72% 0.008 265)",
+          "oklch(84% 0.008 265)",
+          "oklch(95% 0.008 265)"
+        ]
+      },
+      "surface-muted": {
+        "role": "neutral",
+        "displayName": "Gris azulado",
+        "tonalRamp": [
+          "oklch(15% 0.005 225)",
+          "oklch(26% 0.010 225)",
+          "oklch(37% 0.013 225)",
+          "oklch(48% 0.017 225)",
+          "oklch(60% 0.018 225)",
+          "oklch(72% 0.015 225)",
+          "oklch(84% 0.009 225)",
+          "oklch(95% 0.003 225)"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Tinta",
+        "tonalRamp": [
+          "oklch(15% 0.006 230)",
+          "oklch(26% 0.012 230)",
+          "oklch(37% 0.017 230)",
+          "oklch(48% 0.020 230)",
+          "oklch(60% 0.022 230)",
+          "oklch(72% 0.018 230)",
+          "oklch(84% 0.011 230)",
+          "oklch(95% 0.004 230)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Texto auxiliar",
+        "tonalRamp": [
+          "oklch(15% 0.007 230)",
+          "oklch(26% 0.013 230)",
+          "oklch(37% 0.019 230)",
+          "oklch(48% 0.023 230)",
+          "oklch(60% 0.025 230)",
+          "oklch(72% 0.021 230)",
+          "oklch(84% 0.013 230)",
+          "oklch(95% 0.004 230)"
+        ]
+      },
+      "divider": {
+        "role": "neutral",
+        "displayName": "Separador",
+        "tonalRamp": [
+          "oklch(15% 0.005 225)",
+          "oklch(26% 0.010 225)",
+          "oklch(37% 0.013 225)",
+          "oklch(48% 0.017 225)",
+          "oklch(60% 0.018 225)",
+          "oklch(72% 0.015 225)",
+          "oklch(84% 0.009 225)",
+          "oklch(95% 0.003 225)"
+        ]
+      },
+      "success-bg": {
+        "role": "success",
+        "displayName": "Verde suave",
+        "tonalRamp": [
+          "oklch(15% 0.007 164)",
+          "oklch(26% 0.013 164)",
+          "oklch(37% 0.019 164)",
+          "oklch(48% 0.023 164)",
+          "oklch(60% 0.025 164)",
+          "oklch(72% 0.021 164)",
+          "oklch(84% 0.013 164)",
+          "oklch(95% 0.004 164)"
+        ]
+      },
+      "success-text": {
+        "role": "success",
+        "displayName": "Verde profundo",
+        "tonalRamp": [
+          "oklch(15% 0.017 166)",
+          "oklch(26% 0.032 166)",
+          "oklch(37% 0.045 166)",
+          "oklch(48% 0.055 166)",
+          "oklch(60% 0.060 166)",
+          "oklch(72% 0.050 166)",
+          "oklch(84% 0.031 166)",
+          "oklch(95% 0.010 166)"
+        ]
+      },
+      "warning-bg": {
+        "role": "warning",
+        "displayName": "Ámbar suave",
+        "tonalRamp": [
+          "oklch(15% 0.014 78)",
+          "oklch(26% 0.027 78)",
+          "oklch(37% 0.038 78)",
+          "oklch(48% 0.046 78)",
+          "oklch(60% 0.050 78)",
+          "oklch(72% 0.042 78)",
+          "oklch(84% 0.026 78)",
+          "oklch(95% 0.009 78)"
+        ]
+      },
+      "warning-text": {
+        "role": "warning",
+        "displayName": "Ocre profundo",
+        "tonalRamp": [
+          "oklch(15% 0.025 66)",
+          "oklch(26% 0.048 66)",
+          "oklch(37% 0.068 66)",
+          "oklch(48% 0.083 66)",
+          "oklch(60% 0.090 66)",
+          "oklch(72% 0.076 66)",
+          "oklch(84% 0.046 66)",
+          "oklch(95% 0.015 66)"
+        ]
+      },
+      "danger-bg": {
+        "role": "danger",
+        "displayName": "Rojo suave",
+        "tonalRamp": [
+          "oklch(15% 0.010 17)",
+          "oklch(26% 0.019 17)",
+          "oklch(37% 0.026 17)",
+          "oklch(48% 0.032 17)",
+          "oklch(60% 0.035 17)",
+          "oklch(72% 0.029 17)",
+          "oklch(84% 0.018 17)",
+          "oklch(95% 0.006 17)"
+        ]
+      },
+      "danger-text": {
+        "role": "danger",
+        "displayName": "Rojo profundo",
+        "tonalRamp": [
+          "oklch(15% 0.034 16)",
+          "oklch(26% 0.064 16)",
+          "oklch(37% 0.090 16)",
+          "oklch(48% 0.110 16)",
+          "oklch(60% 0.120 16)",
+          "oklch(72% 0.101 16)",
+          "oklch(84% 0.061 16)",
+          "oklch(95% 0.020 16)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Encabezado",
+        "purpose": "Identifica la sección al comienzo de la vista."
+      },
+      "title": {
+        "displayName": "Título de sección",
+        "purpose": "Identifica un panel o un grupo de datos."
+      },
+      "body": {
+        "displayName": "Texto",
+        "purpose": "Sostiene la lectura de formularios y contenido operativo."
+      },
+      "metric": {
+        "displayName": "Métrica",
+        "purpose": "Jerarquiza importes y conteos con cifras tabulares."
+      },
+      "label": {
+        "displayName": "Etiqueta de métrica",
+        "purpose": "Identifica el valor de cada celda de la franja."
+      }
+    },
+    "shadows": [
+      {
+        "name": "panel",
+        "value": "4px 4px 0 #17181b",
+        "purpose": "Paneles, franjas de métricas y diálogos."
+      },
+      {
+        "name": "control",
+        "value": "2px 2px 0 #17181b",
+        "purpose": "Botones, marca y sección activa del menú."
+      }
+    ],
+    "motion": [
+      {
+        "name": "transition",
+        "value": "150ms ease",
+        "purpose": "Cambios de fondo, borde, sombra y pulsación."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "0s",
+        "purpose": "Duración cuando el usuario prefiere movimiento reducido."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "576px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "992px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Acción principal",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Acción principal con relleno azul petróleo y texto blanco.",
+      "html": "<button class=\"ds-button-primary\" type=\"button\">Registrar pago</button>",
+      "css": ".ds-button-primary { background: var(--lc-primary, #15566d); color: var(--lc-on-dark, #ffffff); padding: .375rem .75rem; border: 2px solid var(--lc-border, var(--lc-text, #1b252c)); border-radius: var(--lc-radius, 6px); font: 700 1rem/1.5 system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif; box-shadow: var(--lc-shadow-small, 2px 2px 0 var(--lc-border, var(--lc-text, #1b252c))); cursor: pointer; transition: background-color var(--lc-transition, 150ms ease), box-shadow var(--lc-transition, 150ms ease), transform var(--lc-transition, 150ms ease); }\n.ds-button-primary:enabled:hover, .ds-button-primary:enabled:active { background: var(--lc-primary-hover, #104659); }\n.ds-button-primary:focus-visible { outline: 2px solid var(--lc-focus, #24627a); outline-offset: 3px; }\n.ds-button-primary:enabled:active { transform: translate(2px, 2px); box-shadow: none; }\n.ds-button-primary:disabled { background: var(--lc-surface-muted, #e5ecef); color: var(--lc-muted, #4c5b64); box-shadow: none; cursor: default; }\n@media (prefers-reduced-motion: reduce) { .ds-button-primary { transition: none; } }"
+    },
+    {
+      "name": "Acción secundaria",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Acción compleazul claroria con fondo blanco.",
+      "html": "<button class=\"ds-button-secondary\" type=\"button\">Cancelar</button>",
+      "css": ".ds-button-secondary { background: var(--lc-surface, #ffffff); color: var(--lc-text, #1b252c); padding: .375rem .75rem; border: 2px solid var(--lc-border, var(--lc-text, #1b252c)); border-radius: var(--lc-radius, 6px); font: 700 1rem/1.5 system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif; box-shadow: var(--lc-shadow-small, 2px 2px 0 var(--lc-border, var(--lc-text, #1b252c))); cursor: pointer; transition: background-color var(--lc-transition, 150ms ease), box-shadow var(--lc-transition, 150ms ease), transform var(--lc-transition, 150ms ease); }\n.ds-button-secondary:enabled:hover, .ds-button-secondary:enabled:active { background: var(--lc-surface-muted, #e5ecef); }\n.ds-button-secondary:focus-visible { outline: 2px solid var(--lc-focus, #24627a); outline-offset: 3px; }\n.ds-button-secondary:enabled:active { transform: translate(2px, 2px); box-shadow: none; }\n.ds-button-secondary:disabled { background: var(--lc-surface-muted, #e5ecef); color: var(--lc-muted, #4c5b64); box-shadow: none; cursor: default; }\n@media (prefers-reduced-motion: reduce) { .ds-button-secondary { transition: none; } }"
+    },
+    {
+      "name": "Acción de flujo",
+      "kind": "button",
+      "refersTo": "button-outline-primary",
+      "description": "Acción de fila con respuesta en gris suave.",
+      "html": "<button class=\"ds-button-outline-primary\" type=\"button\">Cobrar</button>",
+      "css": ".ds-button-outline-primary { background: var(--lc-surface, #ffffff); color: var(--lc-text, #1b252c); padding: .375rem .75rem; border: 2px solid var(--lc-border, var(--lc-text, #1b252c)); border-radius: var(--lc-radius, 6px); font: 700 1rem/1.5 system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif; box-shadow: var(--lc-shadow-small, 2px 2px 0 var(--lc-border, var(--lc-text, #1b252c))); cursor: pointer; transition: background-color var(--lc-transition, 150ms ease), box-shadow var(--lc-transition, 150ms ease), transform var(--lc-transition, 150ms ease); }\n.ds-button-outline-primary:enabled:hover, .ds-button-outline-primary:enabled:active { background: var(--lc-accent-soft, #e6f1f5); }\n.ds-button-outline-primary:focus-visible { outline: 2px solid var(--lc-focus, #24627a); outline-offset: 3px; }\n.ds-button-outline-primary:enabled:active { transform: translate(2px, 2px); box-shadow: none; }\n.ds-button-outline-primary:disabled { background: var(--lc-surface-muted, #e5ecef); color: var(--lc-muted, #4c5b64); box-shadow: none; cursor: default; }\n@media (prefers-reduced-motion: reduce) { .ds-button-outline-primary { transition: none; } }"
+    },
+    {
+      "name": "Acción de riesgo",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Acción que requiere confirmación con una etiqueta explícita.",
+      "html": "<button class=\"ds-button-danger\" type=\"button\">Desactivar</button>",
+      "css": ".ds-button-danger { background: var(--lc-surface, #ffffff); color: var(--lc-danger-text, #782e36); padding: .375rem .75rem; border: 2px solid var(--lc-border, var(--lc-text, #1b252c)); border-radius: var(--lc-radius, 6px); font: 700 1rem/1.5 system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif; box-shadow: var(--lc-shadow-small, 2px 2px 0 var(--lc-border, var(--lc-text, #1b252c))); cursor: pointer; transition: background-color var(--lc-transition, 150ms ease), box-shadow var(--lc-transition, 150ms ease), transform var(--lc-transition, 150ms ease); }\n.ds-button-danger:enabled:hover, .ds-button-danger:enabled:active { background: var(--lc-danger-bg, #f5e2e3); }\n.ds-button-danger:focus-visible { outline: 2px solid var(--lc-focus, #24627a); outline-offset: 3px; }\n.ds-button-danger:enabled:active { transform: translate(2px, 2px); box-shadow: none; }\n.ds-button-danger:disabled { background: var(--lc-surface-muted, #e5ecef); color: var(--lc-muted, #4c5b64); box-shadow: none; cursor: default; }\n@media (prefers-reduced-motion: reduce) { .ds-button-danger { transition: none; } }"
+    },
+    {
+      "name": "Campo de texto",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Campo con etiqueta persistente y borde azul petróleo al recibir foco.",
+      "html": "<label class=\"ds-field-label\">Código de casillero<input class=\"ds-field\" type=\"text\" value=\"CAS-A01\"></label>",
+      "css": ".ds-field-label { display: grid; gap: .35rem; color: var(--lc-text, #1b252c); font: 500 .94rem/1.6 system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif; }\n.ds-field { min-width: 0; padding: .375rem .75rem; background: var(--lc-surface, #ffffff); color: var(--lc-text, #1b252c); border: 2px solid var(--lc-border, var(--lc-text, #1b252c)); border-radius: var(--lc-radius, 6px); font: 400 .98rem/1.5 system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif; transition: border-color var(--lc-transition, 150ms ease), background-color var(--lc-transition, 150ms ease); }\n.ds-field:focus { border-color: var(--lc-focus, #24627a); background-color: var(--lc-accent-soft, #e6f1f5); }\n.ds-field:focus-visible { outline: 2px solid var(--lc-focus, #24627a); outline-offset: 3px; }\n@media (prefers-reduced-motion: reduce) { .ds-field { transition: none; } }"
+    },
+    {
+      "name": "Navegación lateral",
+      "kind": "nav",
+      "refersTo": "nav-active",
+      "description": "La azul claro y el peso tipográfico identifican la sección actual.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Navegación principal\"><a class=\"ds-nav-link\" href=\"#\" aria-current=\"page\">Inicio</a><a class=\"ds-nav-link\" href=\"#deudas\">Deudas</a></nav>",
+      "css": ".ds-nav { display: grid; gap: .42rem; background: var(--lc-surface, #ffffff); }\n.ds-nav-link { padding: .62rem .8rem; border: 2px solid transparent; border-radius: var(--lc-radius, 6px); color: var(--lc-text, #1b252c); text-decoration: none; font: 500 .98rem/1.6 system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif; transition: background-color var(--lc-transition, 150ms ease), color var(--lc-transition, 150ms ease); }\n.ds-nav-link:hover { background: var(--lc-surface-muted, #e5ecef); }\n.ds-nav-link[aria-current=\"page\"] { background: var(--lc-accent, #c4e1ea); border-color: var(--lc-border, var(--lc-text, #1b252c)); box-shadow: var(--lc-shadow-small, 2px 2px 0 var(--lc-border, var(--lc-text, #1b252c))); font-weight: 750; }\n.ds-nav-link:focus-visible { outline: 2px solid var(--lc-focus, #24627a); outline-offset: 3px; }\n@media (prefers-reduced-motion: reduce) { .ds-nav-link { transition: none; } }"
+    },
+    {
+      "name": "Etiqueta de estado",
+      "kind": "chip",
+      "refersTo": "badge-available",
+      "description": "Etiqueta textual para disponibilidad.",
+      "html": "<span class=\"ds-badge\">Disponible</span>",
+      "css": ".ds-badge { display: inline-block; padding: .35em .65em; color: var(--lc-success-text, #285745); background: var(--lc-success-bg, #e1f1eb); border: 1px solid currentColor; border-radius: var(--lc-radius, 6px); font: 600 .75rem/1 system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif; }"
+    },
+    {
+      "name": "Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Contenedor de datos con borde oscuro y sombra sólida.",
+      "html": "<section class=\"ds-panel\"><h2 class=\"ds-panel-title\">Historial de pagos</h2><p class=\"ds-panel-body\">Todavía no se registraron pagos.</p></section>",
+      "css": ".ds-panel { padding: 1.5rem; background: var(--lc-surface, #ffffff); color: var(--lc-text, #1b252c); border: 2px solid var(--lc-border, var(--lc-text, #1b252c)); border-radius: var(--lc-radius, 6px); box-shadow: var(--lc-shadow, 4px 4px 0 var(--lc-border, var(--lc-text, #1b252c))); }\n.ds-panel-title { margin: 0 0 .75rem; font: 780 1.3125rem/1.3 system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif; letter-spacing: -.015em; }\n.ds-panel-body { margin: 0; color: var(--lc-muted, #4c5b64); font: 400 1rem/1.6 system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif; }\n@media (max-width: 575.98px) { .ds-panel { padding: 1rem; } }"
+    },
+    {
+      "name": "Franja de métricas",
+      "kind": "custom",
+      "refersTo": "metric-cell-highlight",
+      "description": "Métricas relacionadas con cifras tabulares y prioridad gris suave.",
+      "html": "<div class=\"ds-metrics\"><div class=\"ds-metric ds-metric-highlight\"><div class=\"ds-metric-label\">Deuda pendiente</div><div class=\"ds-metric-value\">60.00 BOB</div><div class=\"ds-metric-hint\">1 con saldo</div></div><div class=\"ds-metric\"><div class=\"ds-metric-label\">Recaudado</div><div class=\"ds-metric-value\">40.00 BOB</div><div class=\"ds-metric-hint\">de 100.00 BOB</div></div></div>",
+      "css": ".ds-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); background: var(--lc-surface, #ffffff); color: var(--lc-text, #1b252c); border: 2px solid var(--lc-border, var(--lc-text, #1b252c)); border-radius: var(--lc-radius, 6px); box-shadow: var(--lc-shadow, 4px 4px 0 var(--lc-border, var(--lc-text, #1b252c))); overflow: hidden; font-family: system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif; }\n.ds-metric { padding: 1rem 1.2rem; } .ds-metric + .ds-metric { border-left: 1px solid var(--lc-border, var(--lc-text, #1b252c)); }\n.ds-metric-highlight { background: var(--lc-accent-soft, #e6f1f5); }\n.ds-metric-label { margin-bottom: .3rem; color: var(--lc-muted, #4c5b64); font-size: .82rem; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; }\n.ds-metric-value { font-size: 1.55rem; font-weight: 820; overflow-wrap: anywhere; letter-spacing: -.025em; font-variant-numeric: tabular-nums; }\n.ds-metric-hint { margin-top: .25rem; color: var(--lc-muted, #4c5b64); font-size: .85rem; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Panel operativo neobrutalista",
+    "overview": "LockerControl usa gris plomo y blanco con acentos azul petróleo. El encabezado identifica cada sección y las acciones de registro se ubican junto a las tablas.",
+    "keyCharacteristics": [
+      "Tinta oscura, blanco y azul claro.",
+      "Bordes definidos y sombras sólidas desplazadas.",
+      "Listados compactos con estados escritos e importes tabulares.",
+      "Navegación lateral persistente en escritorio y desplegable en móvil."
+    ],
+    "rules": [],
+    "dos": [
+      "Sirve Bootstrap, JavaScript y estilos desde la aplicación. Usa las fuentes del sistema y los SVG en línea del proyecto.",
+      "Mantén visibles las etiquetas, los mensajes de validación, los estados textuales y el foco de teclado.",
+      "Revisa las vistas en escritorio y móvil con datos sintéticos y conserva capturas en las evidencias del proyecto."
+    ],
+    "donts": [
+      "Evita expresar un estado, una alerta o un saldo exclusivamente con color.",
+      "Evita cifras de muestra en el panel en ejecución. Vincula sus métricas con los registros de la aplicación.",
+      "Evita introducir CDN o recursos remotos necesarios para operar la interfaz."
+    ]
+  }
+}

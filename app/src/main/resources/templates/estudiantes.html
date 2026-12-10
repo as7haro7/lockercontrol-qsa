@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Estudiantes')}"></head>
+<body>
+<div class="lc-shell">
+    <th:block th:replace="~{fragments/layout :: sidebar('estudiantes')}"></th:block>
+
+    <div class="lc-workspace">
+        <main id="contenido-principal" class="lc-main">
+            <th:block th:replace="~{fragments/layout :: workspaceHeader(~{::pageHeading})}">
+            <div th:fragment="pageHeading" class="lc-page-header">
+                <h1 class="lc-page-title mb-0">Estudiantes</h1>
+            </div>
+            </th:block>
+
+            <div class="lc-main-inner">
+
+            <div th:if="${mensajeExito}" class="alert alert-success alert-dismissible fade show" role="alert">
+                <span th:text="${mensajeExito}">Operación completada.</span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+            </div>
+            <div th:if="${mensajeError != null and !abrirModal}" class="alert alert-danger alert-dismissible fade show" role="alert">
+                <span th:text="${mensajeError}">Error en la operación.</span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+            </div>
+
+            <div class="lc-panel p-4" data-table-tools="tablaEstudiantes">
+                <div class="lc-table-toolbar">
+                    <div class="lc-table-toolbar-heading">
+                        <span class="lc-table-count num" data-filter-count
+                              th:text="${#lists.size(estudiantes) == 1 ? '1 registro' : #lists.size(estudiantes) + ' registros'}">0 registros</span>
+                        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalEstudiante">
+                            + Registrar estudiante
+                        </button>
+                    </div>
+                    <div th:if="${!#lists.isEmpty(estudiantes)}" class="lc-table-filters">
+                        <label for="buscarEstudiante" class="visually-hidden">Filtrar estudiantes</label>
+                        <input type="search" id="buscarEstudiante" class="form-control form-control-sm"
+                               data-filter-search placeholder="Código o nombre">
+                    </div>
+                </div>
+
+                <div th:if="${#lists.isEmpty(estudiantes)}" class="lc-empty border rounded">
+                    No hay estudiantes registrados todavía. Usa <strong>+ Registrar estudiante</strong> para agregar el primero.
+                </div>
+
+                <div th:if="${!#lists.isEmpty(estudiantes)}" class="table-responsive">
+                    <table id="tablaEstudiantes" class="table table-hover align-middle mb-0">
+                        <thead>
+                        <tr>
+                            <th scope="col">Código</th>
+                            <th scope="col">Nombre completo</th>
+                            <th scope="col" class="d-none d-sm-table-cell">Correo</th>
+                            <th scope="col" class="d-none d-sm-table-cell">Teléfono</th>
+                            <th scope="col" class="text-end">Acciones</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="est : ${estudiantes}">
+                            <td class="fw-semibold num" th:text="${est.codigoEstudiante}">EST-1001</td>
+                            <td>
+                                <span th:text="${est.nombreCompleto}">Ana Pérez</span>
+                                <span th:unless="${est.activo}" class="badge lc-badge-inactivo">INACTIVO</span>
+                                <div class="small text-secondary d-sm-none" th:if="${est.correo != null}" th:text="${est.correo}"></div>
+                            </td>
+                            <td class="text-secondary d-none d-sm-table-cell" th:text="${est.correo != null ? est.correo : '—'}">—</td>
+                            <td class="text-secondary num d-none d-sm-table-cell" th:text="${est.telefono != null ? est.telefono : '—'}">—</td>
+                            <td class="text-end">
+                                <div class="d-inline-flex flex-wrap justify-content-end gap-2">
+                                    <a th:href="@{/estudiantes/{id}/editar(id=${est.id})}" class="btn btn-outline-secondary btn-sm">Editar</a>
+                                    <form th:action="@{/estudiantes/{id}/estado(id=${est.id})}" method="post" class="m-0">
+                                        <input type="hidden" name="activo" th:value="${!est.activo}">
+                                        <button type="submit" class="btn btn-outline-secondary btn-sm"
+                                                th:text="${est.activo ? 'Desactivar' : 'Reactivar'}">Desactivar</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                    <div id="tablaEstudiantes-empty-filter" class="lc-empty border rounded mt-3 d-none">
+                        Ningún estudiante coincide con el criterio de búsqueda.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    </div>
+</div>
+
+<!-- Modal Registrar Estudiante -->
+<div class="modal fade" id="modalEstudiante" tabindex="-1" aria-labelledby="modalEstudianteLabel" aria-hidden="true"
+     th:attr="data-auto-open=${abrirModal},data-return-url=${editandoId != null} ? @{/estudiantes} : null">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title h5 fw-semibold" id="modalEstudianteLabel"
+                    th:text="${editandoId == null ? 'Registrar estudiante' : 'Editar estudiante'}">Registrar estudiante</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <form th:action="${editandoId == null} ? @{/estudiantes} : @{/estudiantes/{id}/editar(id=${editandoId})}"
+                  th:object="${estudianteForm}" method="post" novalidate>
+                <div class="modal-body">
+                    <div th:if="${mensajeError}" class="alert alert-danger py-2 small" role="alert" th:text="${mensajeError}"></div>
+
+                    <div class="mb-3">
+                        <label for="codigoEstudiante" class="form-label fw-medium">Código de estudiante</label>
+                        <input type="text" id="codigoEstudiante" th:field="*{codigoEstudiante}"
+                               class="form-control" th:classappend="${#fields.hasErrors('codigoEstudiante')} ? 'is-invalid' : ''"
+                               placeholder="Ej. 1845231, 8452310-LP o EST-1001" minlength="5" maxlength="30" required>
+                        <div class="form-text">RU (6–10 dígitos), CI boliviano (ej. 8452310-LP) o código EST-.</div>
+                        <div class="invalid-feedback" th:if="${#fields.hasErrors('codigoEstudiante')}" th:errors="*{codigoEstudiante}"></div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="nombreCompleto" class="form-label fw-medium">Nombre completo</label>
+                        <input type="text" id="nombreCompleto" th:field="*{nombreCompleto}"
+                               class="form-control" th:classappend="${#fields.hasErrors('nombreCompleto')} ? 'is-invalid' : ''"
+                               placeholder="Ej. Juan Carlos Mamani Quispe" minlength="5" maxlength="120" required>
+                        <div class="invalid-feedback" th:if="${#fields.hasErrors('nombreCompleto')}" th:errors="*{nombreCompleto}"></div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="correo" class="form-label fw-medium">Correo electrónico</label>
+                        <input type="email" id="correo" th:field="*{correo}"
+                               class="form-control" th:classappend="${#fields.hasErrors('correo')} ? 'is-invalid' : ''"
+                               placeholder="juan.mamani@umsa.bo" maxlength="120">
+                        <div class="invalid-feedback" th:if="${#fields.hasErrors('correo')}" th:errors="*{correo}"></div>
+                    </div>
+
+                    <div class="mb-0">
+                        <label for="telefono" class="form-label fw-medium">Teléfono (Bolivia)</label>
+                        <input type="text" id="telefono" th:field="*{telefono}"
+                               class="form-control" th:classappend="${#fields.hasErrors('telefono')} ? 'is-invalid' : ''"
+                               placeholder="Ej. 70123456 o +591 70123456" maxlength="20">
+                        <div class="form-text">Celular (6 o 7 + 7 dígitos) o fijo boliviano (2/3/4).</div>
+                        <div class="invalid-feedback" th:if="${#fields.hasErrors('telefono')}" th:errors="*{telefono}"></div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button th:if="${editandoId == null}" type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <a th:unless="${editandoId == null}" th:href="@{/estudiantes}" class="btn btn-outline-secondary">Cancelar edición</a>
+                    <button type="submit" class="btn btn-primary">Guardar estudiante</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

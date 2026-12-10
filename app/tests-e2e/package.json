@@ -1,0 +1,11 @@
+{
+  "name": "lockercontrol-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test:e2e": "bash ./run-e2e.sh"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.50.0"
+  }
+}

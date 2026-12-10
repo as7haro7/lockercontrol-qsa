@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Alquileres')}"></head>
+<body>
+<div class="lc-shell">
+    <th:block th:replace="~{fragments/layout :: sidebar('alquileres')}"></th:block>
+
+    <div class="lc-workspace">
+        <main id="contenido-principal" class="lc-main">
+            <th:block th:replace="~{fragments/layout :: workspaceHeader(~{::pageHeading})}">
+            <div th:fragment="pageHeading" class="lc-page-header">
+                <h1 class="lc-page-title mb-0">Alquileres</h1>
+            </div>
+            </th:block>
+
+            <div class="lc-main-inner">
+
+            <div th:if="${mensajeExito}" class="alert alert-success alert-dismissible fade show" role="alert">
+                <span th:text="${mensajeExito}">Operación completada.</span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+            </div>
+            <div th:if="${mensajeError != null and !abrirModal}" class="alert alert-danger alert-dismissible fade show" role="alert">
+                <span th:text="${mensajeError}">Error en la operación.</span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+            </div>
+
+            <div class="lc-panel p-4" data-table-tools="tablaAlquileres">
+                <div class="lc-table-toolbar">
+                    <div class="lc-table-toolbar-heading">
+                        <span class="lc-table-count num" data-filter-count
+                              th:text="${#lists.size(alquileresResumen) == 1 ? '1 registro' : #lists.size(alquileresResumen) + ' registros'}">0 registros</span>
+                        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalAlquiler">
+                            + Asignar casillero
+                        </button>
+                    </div>
+                    <div th:if="${!#lists.isEmpty(alquileresResumen)}" class="lc-table-filters">
+                        <div>
+                            <label for="buscarAlquiler" class="visually-hidden">Filtrar alquileres</label>
+                            <input type="search" id="buscarAlquiler" class="form-control form-control-sm"
+                                   data-filter-search placeholder="Buscar">
+                        </div>
+                        <div>
+                            <label for="filtroSaldoAlquiler" class="visually-hidden">Filtrar por saldo</label>
+                            <select id="filtroSaldoAlquiler" class="form-select form-select-sm" data-filter-status>
+                                <option value="TODOS">Todos los saldos</option>
+                                <option value="CON_DEUDA">Con deuda pendiente</option>
+                                <option value="SALDADO">Saldados (0.00 BOB)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div th:if="${#lists.isEmpty(alquileresResumen)}" class="lc-empty border rounded">
+                    No existen alquileres registrados todavía. Usa <strong>+ Asignar casillero</strong> para formalizar el primero.
+                </div>
+
+                <div th:if="${!#lists.isEmpty(alquileresResumen)}" class="table-responsive">
+                    <table id="tablaAlquileres" class="table table-hover align-middle mb-0">
+                        <thead>
+                        <tr>
+                            <th scope="col" class="d-none d-sm-table-cell">#</th>
+                            <th scope="col">Estudiante</th>
+                            <th scope="col">Casillero</th>
+                            <th scope="col" class="text-end d-none d-md-table-cell">Pactado (BOB)</th>
+                            <th scope="col" class="text-end d-none d-md-table-cell">Pagado (BOB)</th>
+                            <th scope="col" class="text-end">Deuda (BOB)</th>
+                            <th scope="col" class="d-none d-sm-table-cell">Estado</th>
+                            <th scope="col" class="text-end">Acción</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="item : ${alquileresResumen}"
+                            th:attr="data-status=${item.deudaPendiente.signum() > 0 ? 'CON_DEUDA' : 'SALDADO'}">
+                            <td class="num text-secondary d-none d-sm-table-cell" th:text="${item.alquiler.id}">1</td>
+                            <td>
+                                <span class="fw-semibold" th:text="${item.alquiler.estudiante.nombreCompleto}">Ana Pérez</span>
+                                <div class="small text-secondary num" th:text="${item.alquiler.estudiante.codigoEstudiante}">EST-1001</div>
+                                <span class="badge d-sm-none"
+                                      th:classappend="${item.alquiler.estado.name() == 'ACTIVO'} ? 'lc-badge-activo' : 'lc-badge-inactivo'"
+                                      th:text="${item.alquiler.estado.name()}">ACTIVO</span>
+                            </td>
+                            <td>
+                                <span class="fw-semibold num" th:text="${item.alquiler.casillero.codigo}">CAS-A01</span>
+                                <div class="small text-secondary" th:text="${item.alquiler.casillero.ubicacion}">Bloque A</div>
+                                <div class="small text-secondary num d-md-none">Pactado: <span th:text="${#numbers.formatDecimal(item.importePactado, 1, 'NONE', 2, 'POINT')}">100.00</span> BOB</div>
+                            </td>
+                            <td class="text-end num d-none d-md-table-cell" th:text="${#numbers.formatDecimal(item.importePactado, 1, 'NONE', 2, 'POINT')}">100.00</td>
+                            <td class="text-end num d-none d-md-table-cell" th:text="${#numbers.formatDecimal(item.totalPagado, 1, 'NONE', 2, 'POINT')}">0.00</td>
+                            <td class="text-end fw-semibold num" th:text="${#numbers.formatDecimal(item.deudaPendiente, 1, 'NONE', 2, 'POINT')}">100.00</td>
+                            <td class="d-none d-sm-table-cell">
+                                <span class="badge"
+                                      th:classappend="${item.alquiler.estado.name() == 'ACTIVO'} ? 'lc-badge-activo' : 'lc-badge-inactivo'"
+                                      th:text="${item.alquiler.estado.name()}">ACTIVO</span>
+                            </td>
+                            <td class="text-end">
+                                <a th:href="@{/alquileres/{id}/pagos(id=${item.alquiler.id})}"
+                                   class="btn btn-outline-primary btn-sm">Pagos</a>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                    <div id="tablaAlquileres-empty-filter" class="lc-empty border rounded mt-3 d-none">
+                        Ningún alquiler coincide con los filtros seleccionados.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    </div>
+</div>
+
+<!-- Modal Asignar Casillero -->
+<div class="modal fade" id="modalAlquiler" tabindex="-1" aria-labelledby="modalAlquilerLabel" aria-hidden="true"
+     th:attr="data-auto-open=${abrirModal}">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title h5 fw-semibold" id="modalAlquilerLabel">Asignar casillero</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <form th:action="@{/alquileres}" th:object="${alquilerForm}" method="post" novalidate>
+                <div class="modal-body">
+                    <div th:if="${mensajeError}" class="alert alert-danger py-2 small" role="alert" th:text="${mensajeError}"></div>
+
+                    <div class="mb-3">
+                        <label for="estudianteId" class="form-label fw-medium">Estudiante</label>
+                        <select id="estudianteId" th:field="*{estudianteId}"
+                                class="form-select" th:classappend="${#fields.hasErrors('estudianteId')} ? 'is-invalid' : ''" required>
+                            <option value="">Seleccione un estudiante...</option>
+                            <option th:each="est : ${estudiantes}"
+                                    th:value="${est.id}"
+                                    th:text="${est.codigoEstudiante + ' — ' + est.nombreCompleto}"></option>
+                        </select>
+                        <div class="invalid-feedback" th:if="${#fields.hasErrors('estudianteId')}" th:errors="*{estudianteId}"></div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="casilleroId" class="form-label fw-medium">Casillero disponible</label>
+                        <select id="casilleroId" th:field="*{casilleroId}"
+                                class="form-select" th:classappend="${#fields.hasErrors('casilleroId')} ? 'is-invalid' : ''" required>
+                            <option value="">Seleccione un casillero...</option>
+                            <option th:each="cas : ${casillerosDisponibles}"
+                                    th:value="${cas.id}"
+                                    th:text="${cas.codigo + ' (' + cas.ubicacion + ')'}"></option>
+                        </select>
+                        <div class="invalid-feedback" th:if="${#fields.hasErrors('casilleroId')}" th:errors="*{casilleroId}"></div>
+                    </div>
+
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <label for="fechaInicio" class="form-label fw-medium">Inicio</label>
+                            <input type="date" id="fechaInicio" th:field="*{fechaInicio}"
+                                   class="form-control num" th:classappend="${#fields.hasErrors('fechaInicio')} ? 'is-invalid' : ''" required>
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('fechaInicio')}" th:errors="*{fechaInicio}"></div>
+                        </div>
+                        <div class="col-6">
+                            <label for="fechaFin" class="form-label fw-medium">Fin</label>
+                            <input type="date" id="fechaFin" th:field="*{fechaFin}"
+                                   class="form-control num" th:classappend="${#fields.hasErrors('fechaFin')} ? 'is-invalid' : ''" required>
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('fechaFin')}" th:errors="*{fechaFin}"></div>
+                        </div>
+                    </div>
+
+                    <div class="mb-0">
+                        <label for="importePactado" class="form-label fw-medium">Importe pactado (BOB)</label>
+                        <input type="text" inputmode="decimal" id="importePactado" th:field="*{importePactado}"
+                               class="form-control num" th:classappend="${#fields.hasErrors('importePactado')} ? 'is-invalid' : ''"
+                               placeholder="Ej. 100.00" required>
+                        <div class="form-text">Monto positivo con máximo 2 decimales.</div>
+                        <div class="invalid-feedback" th:if="${#fields.hasErrors('importePactado')}" th:errors="*{importePactado}"></div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Formalizar alquiler</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

@@ -1,0 +1,54 @@
+digraph CFG_DeudaService {
+    rankdir=TB;
+    node [fontname="Sans-Serif", fontsize=10, shape=box, style="rounded,filled", fillcolor="#f8fafc", color="#334155"];
+    edge [fontname="Sans-Serif", fontsize=9, color="#475569"];
+
+    subgraph cluster_alquiler {
+        label="DeudaService.calcularDeudaAlquiler (L33-49) — V(G)=3";
+        style=dashed;
+        color="#94a3b8";
+
+        A1 [shape=diamond, fillcolor="#eff6ff", color="#1d4ed8", label="N1 (L34)\nalquilerId == null?"];
+        A2 [fillcolor="#fef2f2", color="#b91c1c", label="N2 (L35)\nthrow ReglaNegocioException"];
+        A3 [shape=diamond, fillcolor="#eff6ff", color="#1d4ed8", label="N3 (L37-44)\ncalcular deuda\ndeuda < 0.00?"];
+        A4 [fillcolor="#fef2f2", color="#b91c1c", label="N4 (L45-46)\nthrow IllegalStateException"];
+        A5 [fillcolor="#f0fdf4", color="#15803d", label="N5 (L48)\nreturn deuda"];
+        AFin [shape=ellipse, fillcolor="#e2e8f0", color="#334155", label="Fin"];
+
+        A1 -> A2 [label="V"];
+        A1 -> A3 [label="F"];
+        A2 -> AFin;
+        A3 -> A4 [label="V"];
+        A3 -> A5 [label="F"];
+        A4 -> AFin;
+        A5 -> AFin;
+    }
+
+    subgraph cluster_estudiante {
+        label="DeudaService.calcularDeudaEstudiante (L51-65) — V(G)=4";
+        style=dashed;
+        color="#94a3b8";
+
+        E1 [shape=diamond, fillcolor="#eff6ff", color="#1d4ed8", label="N1 (L52)\nestudianteId == null?"];
+        E2 [fillcolor="#fef2f2", color="#b91c1c", label="N2 (L53)\nthrow ReglaNegocioException"];
+        E3 [shape=diamond, fillcolor="#eff6ff", color="#1d4ed8", label="N3 (L55)\n!existsById?"];
+        E4 [fillcolor="#fef2f2", color="#b91c1c", label="N4 (L56)\nthrow ReglaNegocioException"];
+        E5 [label="N5 (L59-60)\nalquileres = findByEstudianteId\ndeudaTotal = 0.00"];
+        E6 [shape=diamond, fillcolor="#eff6ff", color="#1d4ed8", label="N6 (L61)\nhay siguiente alquiler?"];
+        E7 [label="N7 (L62)\ndeudaTotal += calcularDeudaAlquiler"];
+        E8 [fillcolor="#f0fdf4", color="#15803d", label="N8 (L64)\nreturn deudaTotal"];
+        EFin [shape=ellipse, fillcolor="#e2e8f0", color="#334155", label="Fin"];
+
+        E1 -> E2 [label="V"];
+        E1 -> E3 [label="F"];
+        E2 -> EFin;
+        E3 -> E4 [label="V"];
+        E3 -> E5 [label="F"];
+        E4 -> EFin;
+        E5 -> E6;
+        E6 -> E7 [label="V"];
+        E7 -> E6;
+        E6 -> E8 [label="F"];
+        E8 -> EFin;
+    }
+}

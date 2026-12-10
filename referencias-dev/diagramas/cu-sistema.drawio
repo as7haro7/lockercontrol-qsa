@@ -1,0 +1,67 @@
+<mxfile host="app.diagrams.net" version="26.0.0" compressed="false">
+  <diagram id="page-uc-Casos-de-uso-del-sistema" name="uc · Casos de uso del sistema">
+    <mxGraphModel dx="0" dy="0" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="940" pageHeight="790" math="0" shadow="0" background="#ffffff">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="uc · Casos de uso del sistema" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#17212b;fontFamily=Arial;fontSize=22;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="30" y="22" width="880" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="subtitle" value="LockerControl QSA | seis casos de uso del sistema" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#48545f;fontFamily=Arial;fontSize=13;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="30" y="56" width="880" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="header-line" value="" style="endArrow=none;strokeColor=#b7bec5;strokeWidth=1.2;html=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="30" y="87" as="sourcePoint"/>
+            <mxPoint x="910" y="87" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="system" value="" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;rounded=0;arcSize=25;fillColor=#ffffff;fontSize=14;fontStyle=0;align=center;container=0;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="260" y="110" width="640" height="650" as="geometry"/>
+        </mxCell>
+        <mxCell id="system-title" value="Sistema LockerControl" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#17212b;fontFamily=Arial;fontSize=15;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="270" y="116" width="620" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="actor-enc" value="Encargado de&#10;Casilleros" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;outlineConnect=0;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="95" y="395" width="52" height="82" as="geometry"/>
+        </mxCell>
+        <mxCell id="CU-06" value="Autenticar usuario&#10;CU-06" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;ellipse;perimeter=ellipsePerimeter;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="405" y="158" width="355" height="67" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge1" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#222222;strokeWidth=1.3;exitX=1;exitY=0.5;entryX=0;entryY=0.5;endArrow=none;" edge="1" parent="1" source="actor-enc" target="CU-06">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="CU-01" value="Registrar estudiante&#10;CU-01" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;ellipse;perimeter=ellipsePerimeter;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="405" y="255" width="355" height="67" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge2" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#222222;strokeWidth=1.3;exitX=1;exitY=0.5;entryX=0;entryY=0.5;endArrow=none;" edge="1" parent="1" source="actor-enc" target="CU-01">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="CU-02" value="Registrar casillero&#10;CU-02" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;ellipse;perimeter=ellipsePerimeter;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="405" y="352" width="355" height="67" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge3" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#222222;strokeWidth=1.3;exitX=1;exitY=0.5;entryX=0;entryY=0.5;endArrow=none;" edge="1" parent="1" source="actor-enc" target="CU-02">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="CU-03" value="Asignar casillero a estudiante&#10;CU-03" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;ellipse;perimeter=ellipsePerimeter;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="405" y="449" width="355" height="67" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge4" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#222222;strokeWidth=1.3;exitX=1;exitY=0.5;entryX=0;entryY=0.5;endArrow=none;" edge="1" parent="1" source="actor-enc" target="CU-03">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="CU-04" value="Registrar pago de alquiler&#10;CU-04" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;ellipse;perimeter=ellipsePerimeter;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="405" y="546" width="355" height="67" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge5" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#222222;strokeWidth=1.3;exitX=1;exitY=0.5;entryX=0;entryY=0.5;endArrow=none;" edge="1" parent="1" source="actor-enc" target="CU-04">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="CU-05" value="Consultar deuda pendiente&#10;CU-05" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;ellipse;perimeter=ellipsePerimeter;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="405" y="643" width="355" height="67" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge6" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#222222;strokeWidth=1.3;exitX=1;exitY=0.5;entryX=0;entryY=0.5;endArrow=none;" edge="1" parent="1" source="actor-enc" target="CU-05">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

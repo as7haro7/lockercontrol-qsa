@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Casilleros')}"></head>
+<body>
+<div class="lc-shell">
+    <th:block th:replace="~{fragments/layout :: sidebar('casilleros')}"></th:block>
+
+    <div class="lc-workspace">
+        <main id="contenido-principal" class="lc-main">
+            <th:block th:replace="~{fragments/layout :: workspaceHeader(~{::pageHeading})}">
+            <div th:fragment="pageHeading" class="lc-page-header">
+                <h1 class="lc-page-title mb-0">Casilleros</h1>
+            </div>
+            </th:block>
+
+            <div class="lc-main-inner">
+
+            <div th:if="${mensajeExito}" class="alert alert-success alert-dismissible fade show" role="alert">
+                <span th:text="${mensajeExito}">Operación completada.</span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+            </div>
+            <div th:if="${mensajeError != null and !abrirModal}" class="alert alert-danger alert-dismissible fade show" role="alert">
+                <span th:text="${mensajeError}">Error en la operación.</span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+            </div>
+
+            <div class="lc-panel p-4" data-table-tools="tablaCasilleros">
+                <div class="lc-table-toolbar">
+                    <div class="lc-table-toolbar-heading">
+                        <span class="lc-table-count num" data-filter-count
+                              th:text="${#lists.size(casilleros) == 1 ? '1 registro' : #lists.size(casilleros) + ' registros'}">0 registros</span>
+                        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalCasillero">
+                            + Registrar casillero
+                        </button>
+                    </div>
+                    <div th:if="${!#lists.isEmpty(casilleros)}" class="lc-table-filters">
+                        <div>
+                            <label for="buscarCasillero" class="visually-hidden">Filtrar casilleros</label>
+                            <input type="search" id="buscarCasillero" class="form-control form-control-sm"
+                                   data-filter-search placeholder="Buscar">
+                        </div>
+                        <div>
+                            <label for="filtroEstadoCasillero" class="visually-hidden">Filtrar por estado</label>
+                            <select id="filtroEstadoCasillero" class="form-select form-select-sm" data-filter-status>
+                                <option value="TODOS">Todos los estados</option>
+                                <option value="DISPONIBLE">DISPONIBLE</option>
+                                <option value="OCUPADO">OCUPADO</option>
+                                <option value="INACTIVO">INACTIVO</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div th:if="${#lists.isEmpty(casilleros)}" class="lc-empty border rounded">
+                    No hay casilleros registrados todavía. Usa <strong>+ Registrar casillero</strong> para agregar el primero.
+                </div>
+
+                <div th:if="${!#lists.isEmpty(casilleros)}" class="table-responsive">
+                    <table id="tablaCasilleros" class="table table-hover align-middle mb-0">
+                        <thead>
+                        <tr>
+                            <th scope="col">Código</th>
+                            <th scope="col">Ubicación</th>
+                            <th scope="col">Estado</th>
+                            <th scope="col" class="text-end">Acciones</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="cas : ${casilleros}" th:attr="data-status=${cas.estado.name()}">
+                            <td class="fw-semibold num" th:text="${cas.codigo}">CAS-A01</td>
+                            <td th:text="${cas.ubicacion}">Bloque A - Piso 1</td>
+                            <td>
+                                <span class="badge"
+                                      th:classappend="${cas.estado.name() == 'DISPONIBLE'} ? 'lc-badge-disponible' : (${cas.estado.name() == 'OCUPADO'} ? 'lc-badge-ocupado' : 'lc-badge-inactivo')"
+                                      th:text="${cas.estado.name()}">DISPONIBLE</span>
+                            </td>
+                            <td class="text-end">
+                                <div class="d-inline-flex flex-wrap justify-content-end gap-2">
+                                    <a th:href="@{/casilleros/{id}/editar(id=${cas.id})}" class="btn btn-outline-secondary btn-sm">Editar</a>
+                                    <form th:unless="${cas.estado.name() == 'OCUPADO'}"
+                                          th:action="@{/casilleros/{id}/estado(id=${cas.id})}" method="post" class="m-0">
+                                        <input type="hidden" name="activo" th:value="${cas.estado.name() == 'INACTIVO'}">
+                                        <button type="submit" class="btn btn-outline-secondary btn-sm"
+                                                th:text="${cas.estado.name() == 'INACTIVO' ? 'Reactivar' : 'Desactivar'}">Desactivar</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                    <div id="tablaCasilleros-empty-filter" class="lc-empty border rounded mt-3 d-none">
+                        Ningún casillero coincide con los filtros seleccionados.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    </div>
+</div>
+
+<!-- Modal Registrar Casillero -->
+<div class="modal fade" id="modalCasillero" tabindex="-1" aria-labelledby="modalCasilleroLabel" aria-hidden="true"
+     th:attr="data-auto-open=${abrirModal},data-return-url=${editandoId != null} ? @{/casilleros} : null">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title h5 fw-semibold" id="modalCasilleroLabel"
+                    th:text="${editandoId == null ? 'Registrar casillero' : 'Editar casillero'}">Registrar casillero</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <form th:action="${editandoId == null} ? @{/casilleros} : @{/casilleros/{id}/editar(id=${editandoId})}"
+                  th:object="${casilleroForm}" method="post" novalidate>
+                <div class="modal-body">
+                    <div th:if="${mensajeError}" class="alert alert-danger py-2 small" role="alert" th:text="${mensajeError}"></div>
+
+                    <div class="mb-3">
+                        <label for="codigo" class="form-label fw-medium">Código único</label>
+                        <input type="text" id="codigo" th:field="*{codigo}"
+                               class="form-control" th:classappend="${#fields.hasErrors('codigo')} ? 'is-invalid' : ''"
+                               placeholder="Ej. CAS-A01" minlength="3" maxlength="20" required>
+                        <div class="form-text">Combine letras y números (3 a 20 caracteres, sin espacios).</div>
+                        <div class="invalid-feedback" th:if="${#fields.hasErrors('codigo')}" th:errors="*{codigo}"></div>
+                    </div>
+
+                    <div class="mb-0">
+                        <label for="ubicacion" class="form-label fw-medium">Ubicación</label>
+                        <input type="text" id="ubicacion" th:field="*{ubicacion}"
+                               class="form-control" th:classappend="${#fields.hasErrors('ubicacion')} ? 'is-invalid' : ''"
+                               placeholder="Ej. Bloque A - Piso 1" minlength="3" maxlength="100" required>
+                        <div class="invalid-feedback" th:if="${#fields.hasErrors('ubicacion')}" th:errors="*{ubicacion}"></div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button th:if="${editandoId == null}" type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <a th:unless="${editandoId == null}" th:href="@{/casilleros}" class="btn btn-outline-secondary">Cancelar edición</a>
+                    <button type="submit" class="btn btn-primary">Guardar casillero</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

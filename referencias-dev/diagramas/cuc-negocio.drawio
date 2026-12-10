@@ -1,0 +1,193 @@
+<mxfile host="app.diagrams.net" version="26.0.0" compressed="false">
+  <diagram id="page-Casos-de-uso-comerciales-CUC-" name="Casos de uso comerciales (CUC)">
+    <mxGraphModel dx="0" dy="0" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1080" pageHeight="705" math="0" shadow="0" background="#ffffff">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="Casos de uso comerciales (CUC)" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#17212b;fontFamily=Arial;fontSize=22;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="30" y="22" width="1020" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="subtitle" value="LockerControl QSA · Administración de alquiler de casilleros" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#48545f;fontFamily=Arial;fontSize=13;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="30" y="56" width="1020" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="header-line" value="" style="endArrow=none;strokeColor=#b7bec5;strokeWidth=1.2;html=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="30" y="87" as="sourcePoint"/>
+            <mxPoint x="1050" y="87" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="AB-01" value="" style="group;container=1;collapsible=0;recursiveResize=0;" vertex="1" parent="1">
+          <mxGeometry x="68" y="320" width="100" height="116" as="geometry"/>
+        </mxCell>
+        <mxCell id="AB-01-head" value="" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;ellipse;perimeter=ellipsePerimeter;" vertex="1" parent="AB-01">
+          <mxGeometry x="34" y="18" width="32" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="AB-01-slash" value="" style="endArrow=none;startArrow=none;strokeColor=#222222;strokeWidth=1.5;html=0;" edge="1" parent="AB-01">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="49" y="50" as="sourcePoint"/>
+            <mxPoint x="63" y="30" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="AB-01-body" value="" style="endArrow=none;startArrow=none;strokeColor=#222222;strokeWidth=1.5;html=0;" edge="1" parent="AB-01">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="50" y="54" as="sourcePoint"/>
+            <mxPoint x="50" y="82" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="AB-01-arms" value="" style="endArrow=none;startArrow=none;strokeColor=#222222;strokeWidth=1.5;html=0;" edge="1" parent="AB-01">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="14" y="73" as="sourcePoint"/>
+            <mxPoint x="86" y="73" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="AB-01-leg1" value="" style="endArrow=none;startArrow=none;strokeColor=#222222;strokeWidth=1.5;html=0;" edge="1" parent="AB-01">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="50" y="82" as="sourcePoint"/>
+            <mxPoint x="25" y="112" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="AB-01-leg2" value="" style="endArrow=none;startArrow=none;strokeColor=#222222;strokeWidth=1.5;html=0;" edge="1" parent="AB-01">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="50" y="82" as="sourcePoint"/>
+            <mxPoint x="75" y="112" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="AB-01-label" value="Estudiante&#10;AB-01" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#17212b;fontFamily=Arial;fontSize=14;fontStyle=0;align=center;verticalAlign=middle;spacingLeft=0;" vertex="1" parent="1">
+          <mxGeometry x="-7" y="446" width="250" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="TB-01" value="" style="group;container=1;collapsible=0;recursiveResize=0;" vertex="1" parent="1">
+          <mxGeometry x="912" y="320" width="100" height="116" as="geometry"/>
+        </mxCell>
+        <mxCell id="TB-01-ring" value="" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;ellipse;perimeter=ellipsePerimeter;" vertex="1" parent="TB-01">
+          <mxGeometry x="4" y="3" width="92" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="TB-01-head" value="" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;ellipse;perimeter=ellipsePerimeter;" vertex="1" parent="TB-01">
+          <mxGeometry x="34" y="18" width="32" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="TB-01-slash" value="" style="endArrow=none;startArrow=none;strokeColor=#222222;strokeWidth=1.5;html=0;" edge="1" parent="TB-01">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="49" y="50" as="sourcePoint"/>
+            <mxPoint x="63" y="30" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="TB-01-body" value="" style="endArrow=none;startArrow=none;strokeColor=#222222;strokeWidth=1.5;html=0;" edge="1" parent="TB-01">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="50" y="54" as="sourcePoint"/>
+            <mxPoint x="50" y="111" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="TB-01-arms" value="" style="endArrow=none;startArrow=none;strokeColor=#222222;strokeWidth=1.5;html=0;" edge="1" parent="TB-01">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="14" y="73" as="sourcePoint"/>
+            <mxPoint x="86" y="73" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="TB-01-label" value="Encargado de Casilleros&#10;TB-01" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#17212b;fontFamily=Arial;fontSize=14;fontStyle=0;align=center;verticalAlign=middle;spacingLeft=0;" vertex="1" parent="1">
+          <mxGeometry x="837" y="446" width="250" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="CUC-01" value="" style="group;container=1;collapsible=0;recursiveResize=0;" vertex="1" parent="1">
+          <mxGeometry x="364" y="115" width="352" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="CUC-01-oval" value="" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;ellipse;perimeter=ellipsePerimeter;" vertex="1" parent="CUC-01">
+          <mxGeometry x="0" y="0" width="352" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="CUC-01-slash" value="" style="endArrow=none;startArrow=none;strokeColor=#222222;strokeWidth=1.5;html=0;" edge="1" parent="CUC-01">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="292" y="63" as="sourcePoint"/>
+            <mxPoint x="320" y="20" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CUC-01-label" value="Gestionar registro de estudiante&#10;CUC-01" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#17212b;fontFamily=Arial;fontSize=14;fontStyle=0;align=center;verticalAlign=middle;spacingLeft=0;" vertex="1" parent="CUC-01">
+          <mxGeometry x="22" y="4" width="264" height="68" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge1" value="" style="edgeStyle=none;rounded=0;html=0;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#222222;strokeWidth=1.3;exitX=0.86;exitY=0.63;entryX=0;entryY=0.5;endArrow=none;" edge="1" parent="1" source="AB-01" target="CUC-01">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge2" value="" style="edgeStyle=none;rounded=0;html=0;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#222222;strokeWidth=1.3;exitX=0.04;exitY=0.5;entryX=1;entryY=0.5;endArrow=none;" edge="1" parent="1" source="TB-01" target="CUC-01">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="CUC-03" value="" style="group;container=1;collapsible=0;recursiveResize=0;" vertex="1" parent="1">
+          <mxGeometry x="364" y="227" width="352" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="CUC-03-oval" value="" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;ellipse;perimeter=ellipsePerimeter;" vertex="1" parent="CUC-03">
+          <mxGeometry x="0" y="0" width="352" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="CUC-03-slash" value="" style="endArrow=none;startArrow=none;strokeColor=#222222;strokeWidth=1.5;html=0;" edge="1" parent="CUC-03">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="292" y="63" as="sourcePoint"/>
+            <mxPoint x="320" y="20" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CUC-03-label" value="Formalizar alquiler de casillero&#10;CUC-03" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#17212b;fontFamily=Arial;fontSize=14;fontStyle=0;align=center;verticalAlign=middle;spacingLeft=0;" vertex="1" parent="CUC-03">
+          <mxGeometry x="22" y="4" width="264" height="68" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge3" value="" style="edgeStyle=none;rounded=0;html=0;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#222222;strokeWidth=1.3;exitX=0.86;exitY=0.63;entryX=0;entryY=0.5;endArrow=none;" edge="1" parent="1" source="AB-01" target="CUC-03">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge4" value="" style="edgeStyle=none;rounded=0;html=0;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#222222;strokeWidth=1.3;exitX=0.04;exitY=0.5;entryX=1;entryY=0.5;endArrow=none;" edge="1" parent="1" source="TB-01" target="CUC-03">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="CUC-04" value="" style="group;container=1;collapsible=0;recursiveResize=0;" vertex="1" parent="1">
+          <mxGeometry x="364" y="339" width="352" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="CUC-04-oval" value="" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;ellipse;perimeter=ellipsePerimeter;" vertex="1" parent="CUC-04">
+          <mxGeometry x="0" y="0" width="352" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="CUC-04-slash" value="" style="endArrow=none;startArrow=none;strokeColor=#222222;strokeWidth=1.5;html=0;" edge="1" parent="CUC-04">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="292" y="63" as="sourcePoint"/>
+            <mxPoint x="320" y="20" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CUC-04-label" value="Recibir y registrar pago de alquiler&#10;CUC-04" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#17212b;fontFamily=Arial;fontSize=14;fontStyle=0;align=center;verticalAlign=middle;spacingLeft=0;" vertex="1" parent="CUC-04">
+          <mxGeometry x="22" y="4" width="264" height="68" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge5" value="" style="edgeStyle=none;rounded=0;html=0;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#222222;strokeWidth=1.3;exitX=0.86;exitY=0.63;entryX=0;entryY=0.5;endArrow=none;" edge="1" parent="1" source="AB-01" target="CUC-04">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge6" value="" style="edgeStyle=none;rounded=0;html=0;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#222222;strokeWidth=1.3;exitX=0.04;exitY=0.5;entryX=1;entryY=0.5;endArrow=none;" edge="1" parent="1" source="TB-01" target="CUC-04">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="CUC-05" value="" style="group;container=1;collapsible=0;recursiveResize=0;" vertex="1" parent="1">
+          <mxGeometry x="364" y="451" width="352" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="CUC-05-oval" value="" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;ellipse;perimeter=ellipsePerimeter;" vertex="1" parent="CUC-05">
+          <mxGeometry x="0" y="0" width="352" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="CUC-05-slash" value="" style="endArrow=none;startArrow=none;strokeColor=#222222;strokeWidth=1.5;html=0;" edge="1" parent="CUC-05">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="292" y="63" as="sourcePoint"/>
+            <mxPoint x="320" y="20" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CUC-05-label" value="Verificar y comunicar deuda pendiente&#10;CUC-05" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#17212b;fontFamily=Arial;fontSize=14;fontStyle=0;align=center;verticalAlign=middle;spacingLeft=0;" vertex="1" parent="CUC-05">
+          <mxGeometry x="22" y="4" width="264" height="68" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge7" value="" style="edgeStyle=none;rounded=0;html=0;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#222222;strokeWidth=1.3;exitX=0.86;exitY=0.63;entryX=0;entryY=0.5;endArrow=none;" edge="1" parent="1" source="AB-01" target="CUC-05">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge8" value="" style="edgeStyle=none;rounded=0;html=0;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#222222;strokeWidth=1.3;exitX=0.04;exitY=0.5;entryX=1;entryY=0.5;endArrow=none;" edge="1" parent="1" source="TB-01" target="CUC-05">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="CUC-02" value="" style="group;container=1;collapsible=0;recursiveResize=0;" vertex="1" parent="1">
+          <mxGeometry x="364" y="563" width="352" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="CUC-02-oval" value="" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;ellipse;perimeter=ellipsePerimeter;" vertex="1" parent="CUC-02">
+          <mxGeometry x="0" y="0" width="352" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="CUC-02-slash" value="" style="endArrow=none;startArrow=none;strokeColor=#222222;strokeWidth=1.5;html=0;" edge="1" parent="CUC-02">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="292" y="63" as="sourcePoint"/>
+            <mxPoint x="320" y="20" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CUC-02-label" value="Gestionar inventario de casilleros&#10;CUC-02" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#17212b;fontFamily=Arial;fontSize=14;fontStyle=0;align=center;verticalAlign=middle;spacingLeft=0;" vertex="1" parent="CUC-02">
+          <mxGeometry x="22" y="4" width="264" height="68" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge9" value="" style="edgeStyle=none;rounded=0;html=0;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#222222;strokeWidth=1.3;exitX=0.04;exitY=0.5;entryX=1;entryY=0.5;endArrow=none;" edge="1" parent="1" source="TB-01" target="CUC-02">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

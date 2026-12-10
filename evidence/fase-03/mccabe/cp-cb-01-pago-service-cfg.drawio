@@ -1,0 +1,43 @@
+<mxfile host="app.diagrams.net" modified="2026-12-10T07:22:00.000Z" agent="LockerControl-QSA" version="24.0.0">
+  <diagram id="cp-cb-01-cfg" name="CFG PagoService.registrarPago">
+    <mxGraphModel dx="1100" dy="950" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="n1" value="N1 (L36): alquilerId == null?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#1d4ed8;" vertex="1" parent="1"><mxGeometry x="260" y="30" width="200" height="70" as="geometry"/></mxCell>
+        <mxCell id="n2" value="N2 (L37): throw ReglaNegocioException" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef2f2;strokeColor=#b91c1c;" vertex="1" parent="1"><mxGeometry x="540" y="40" width="210" height="50" as="geometry"/></mxCell>
+        <mxCell id="n3" value="N3 (L40, L42-43): validarImportePositivo + findByIdForUpdate" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#334155;" vertex="1" parent="1"><mxGeometry x="230" y="130" width="260" height="55" as="geometry"/></mxCell>
+        <mxCell id="n4" value="N4 (L45): estado != ACTIVO?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#1d4ed8;" vertex="1" parent="1"><mxGeometry x="260" y="215" width="200" height="70" as="geometry"/></mxCell>
+        <mxCell id="n5" value="N5 (L46): throw ReglaNegocioException" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef2f2;strokeColor=#b91c1c;" vertex="1" parent="1"><mxGeometry x="540" y="225" width="210" height="50" as="geometry"/></mxCell>
+        <mxCell id="n6" value="N6 (L49-50): deudaActual == 0.00?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#1d4ed8;" vertex="1" parent="1"><mxGeometry x="260" y="315" width="200" height="70" as="geometry"/></mxCell>
+        <mxCell id="n7" value="N7 (L51): throw ReglaNegocioException" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef2f2;strokeColor=#b91c1c;" vertex="1" parent="1"><mxGeometry x="540" y="325" width="210" height="50" as="geometry"/></mxCell>
+        <mxCell id="n8" value="N8 (L53): monto &gt; deudaActual?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#1d4ed8;" vertex="1" parent="1"><mxGeometry x="260" y="415" width="200" height="70" as="geometry"/></mxCell>
+        <mxCell id="n9" value="N9 (L54-55): throw ReglaNegocioException" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef2f2;strokeColor=#b91c1c;" vertex="1" parent="1"><mxGeometry x="540" y="425" width="210" height="50" as="geometry"/></mxCell>
+        <mxCell id="n10" value="N10 (L58-59): hasText(observacion)?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#1d4ed8;" vertex="1" parent="1"><mxGeometry x="260" y="515" width="200" height="70" as="geometry"/></mxCell>
+        <mxCell id="n11" value="N11 (L60-61): trim(); length &gt; 200?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#1d4ed8;" vertex="1" parent="1"><mxGeometry x="260" y="615" width="200" height="70" as="geometry"/></mxCell>
+        <mxCell id="n12" value="N12 (L62): throw ReglaNegocioException" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef2f2;strokeColor=#b91c1c;" vertex="1" parent="1"><mxGeometry x="540" y="625" width="210" height="50" as="geometry"/></mxCell>
+        <mxCell id="n14" value="N14 (L66-67): save(new Pago(...)) y return" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0fdf4;strokeColor=#15803d;" vertex="1" parent="1"><mxGeometry x="240" y="720" width="240" height="55" as="geometry"/></mxCell>
+        <mxCell id="fin" value="Fin (Salida unica)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e2e8f0;strokeColor=#334155;" vertex="1" parent="1"><mxGeometry x="410" y="830" width="160" height="50" as="geometry"/></mxCell>
+        <mxCell id="e1" value="V" style="endArrow=classic;html=1;" edge="1" parent="1" source="n1" target="n2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2" value="F" style="endArrow=classic;html=1;" edge="1" parent="1" source="n1" target="n3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e3" style="endArrow=classic;html=1;" edge="1" parent="1" source="n2" target="fin"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e4" style="endArrow=classic;html=1;" edge="1" parent="1" source="n3" target="n4"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e5" value="V" style="endArrow=classic;html=1;" edge="1" parent="1" source="n4" target="n5"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e6" value="F" style="endArrow=classic;html=1;" edge="1" parent="1" source="n4" target="n6"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e7" style="endArrow=classic;html=1;" edge="1" parent="1" source="n5" target="fin"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e8" value="V" style="endArrow=classic;html=1;" edge="1" parent="1" source="n6" target="n7"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e9" value="F" style="endArrow=classic;html=1;" edge="1" parent="1" source="n6" target="n8"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e10" style="endArrow=classic;html=1;" edge="1" parent="1" source="n7" target="fin"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e11" value="V" style="endArrow=classic;html=1;" edge="1" parent="1" source="n8" target="n9"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e12" value="F" style="endArrow=classic;html=1;" edge="1" parent="1" source="n8" target="n10"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e13" style="endArrow=classic;html=1;" edge="1" parent="1" source="n9" target="fin"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e14" value="V" style="endArrow=classic;html=1;" edge="1" parent="1" source="n10" target="n11"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e15" value="F" style="endArrow=classic;html=1;" edge="1" parent="1" source="n10" target="n14"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="190" y="550"/><mxPoint x="190" y="748"/></Array></mxGeometry></mxCell>
+        <mxCell id="e16" value="V" style="endArrow=classic;html=1;" edge="1" parent="1" source="n11" target="n12"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e17" value="F" style="endArrow=classic;html=1;" edge="1" parent="1" source="n11" target="n14"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e18" style="endArrow=classic;html=1;" edge="1" parent="1" source="n12" target="fin"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e19" style="endArrow=classic;html=1;" edge="1" parent="1" source="n14" target="fin"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

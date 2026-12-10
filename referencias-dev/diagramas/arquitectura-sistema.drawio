@@ -1,0 +1,78 @@
+<mxfile host="app.diagrams.net" version="26.0.0" compressed="false">
+  <diagram id="page-cmp-Arquitectura-del-sistema" name="cmp · Arquitectura del sistema">
+    <mxGraphModel dx="0" dy="0" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1120" pageHeight="990" math="0" shadow="0" background="#ffffff">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="cmp · Arquitectura del sistema" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#17212b;fontFamily=Arial;fontSize=22;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="30" y="22" width="1060" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="subtitle" value="Monolito web MVC en capas | Java 21 LTS · Spring Boot 3.5.x · H2 persistente" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#48545f;fontFamily=Arial;fontSize=13;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="30" y="56" width="1060" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="header-line" value="" style="endArrow=none;strokeColor=#b7bec5;strokeWidth=1.2;html=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="30" y="87" as="sourcePoint"/>
+            <mxPoint x="1090" y="87" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="browser" value="«client»&#10;Navegador del encargado" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;rounded=0;arcSize=25;fillColor=#f2f4f6;fontSize=15;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="180" y="111" width="350" height="65" as="geometry"/>
+        </mxCell>
+        <mxCell id="jvm" value="" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;rounded=0;arcSize=25;fillColor=#ffffff;fontSize=14;fontStyle=0;align=center;container=0;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="75" y="212" width="970" height="653" as="geometry"/>
+        </mxCell>
+        <mxCell id="jvm-title" value="«executionEnvironment» JVM · Spring Boot" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#17212b;fontFamily=Arial;fontSize=15;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="560" y="220" width="460" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="cmp-sec" value="«component»&#10;Spring Security · sesiones / CSRF / BCrypt" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;rounded=0;arcSize=25;fillColor=#ffffff;fontSize=15;fontStyle=0;align=center;shape=component;" vertex="1" parent="1">
+          <mxGeometry x="130" y="264" width="450" height="74" as="geometry"/>
+        </mxCell>
+        <mxCell id="cmp-mvc" value="«component»&#10;Controladores · Spring MVC / Validation" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;rounded=0;arcSize=25;fillColor=#ffffff;fontSize=15;fontStyle=0;align=center;shape=component;" vertex="1" parent="1">
+          <mxGeometry x="130" y="395" width="450" height="74" as="geometry"/>
+        </mxCell>
+        <mxCell id="cmp-svc" value="«component»&#10;Servicios · lógica del negocio" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;rounded=0;arcSize=25;fillColor=#ffffff;fontSize=15;fontStyle=0;align=center;shape=component;" vertex="1" parent="1">
+          <mxGeometry x="130" y="526" width="450" height="74" as="geometry"/>
+        </mxCell>
+        <mxCell id="cmp-jpa" value="«component»&#10;Persistencia · Spring Data JPA / Hibernate" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;rounded=0;arcSize=25;fillColor=#ffffff;fontSize=15;fontStyle=0;align=center;shape=component;" vertex="1" parent="1">
+          <mxGeometry x="130" y="657" width="450" height="74" as="geometry"/>
+        </mxCell>
+        <mxCell id="cmp-ui" value="«component»&#10;Plantillas Thymeleaf&#10;Bootstrap 5 · HTML5" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;rounded=0;arcSize=25;fillColor=#f2f4f6;fontSize=15;fontStyle=0;align=center;shape=component;" vertex="1" parent="1">
+          <mxGeometry x="710" y="384" width="290" height="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="node-db" value="«artifact»&#10;lockercontrol.mv.db · H2 persistente" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;rounded=0;arcSize=25;fillColor=#f2f4f6;fontSize=15;fontStyle=0;align=center;shape=note;" vertex="1" parent="1">
+          <mxGeometry x="180" y="900" width="350" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge1" value="HTTP" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#222222;strokeWidth=1.3;exitX=0.5;exitY=1;entryX=0.5;entryY=0;endArrow=none;" edge="1" parent="1" source="browser" target="cmp-sec">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge2" value="Filtra solicitudes" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#222222;strokeWidth=1.3;exitX=0.5;exitY=1;entryX=0.5;entryY=0;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1" source="cmp-sec" target="cmp-mvc">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge3" value="renderiza" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#222222;strokeWidth=1.3;exitX=1;exitY=0.5;entryX=0;entryY=0.5;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1" source="cmp-mvc" target="cmp-ui">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge4" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#222222;strokeWidth=1.3;exitX=0.5;exitY=1;entryX=0.5;entryY=0;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1" source="cmp-mvc" target="cmp-svc">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge5" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#222222;strokeWidth=1.3;exitX=0.5;exitY=1;entryX=0.5;entryY=0;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1" source="cmp-svc" target="cmp-jpa">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge6" value="Consulta usuario" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#222222;strokeWidth=1.3;exitX=1;exitY=0.4;entryX=1;entryY=0.5;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1" source="cmp-sec" target="cmp-jpa">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1020" y="293.6"/>
+              <mxPoint x="1020" y="694"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge7" value="JDBC" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#222222;strokeWidth=1.3;exitX=0.5;exitY=1;entryX=0.5;entryY=0;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1" source="cmp-jpa" target="node-db">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="note" value="H2 en archivo local.&#10;Consola deshabilitada durante el uso normal." style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#48545f;fontFamily=Arial;fontSize=13;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="600" y="780" width="400" height="50" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

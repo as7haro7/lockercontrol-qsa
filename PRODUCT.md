@@ -1,0 +1,2 @@
+# LockerControl QSA
+Aplicación administrativa local para el encargado de casilleros de estudiantes. Debe facilitar el registro de estudiantes y casilleros, asignación de alquiler, registro de pagos y consulta de deuda. Usuario operativo único autenticado. Sin portal estudiantil, pagos online ni gestión contable avanzada. Prioridad: exactitud, claridad, facilidad de uso, y evidencias de pruebas reproducibles. Español, moneda BOB. Prototipo académico con datos ficticios.

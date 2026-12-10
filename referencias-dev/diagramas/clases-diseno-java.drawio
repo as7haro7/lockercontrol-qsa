@@ -1,0 +1,584 @@
+<mxfile host="app.diagrams.net" version="26.0.0" compressed="false">
+  <diagram id="page-class-Diseño-Java-modelo-de-dominio" name="class · Diseño Java — modelo de dominio">
+    <mxGraphModel dx="0" dy="0" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1420" pageHeight="960" math="0" shadow="0" background="#ffffff">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="class · Diseño Java — modelo de dominio" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#17212b;fontFamily=Arial;fontSize=22;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="30" y="22" width="1360" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="subtitle" value="Vista 1 de 4 | entidades JPA, asociaciones y enumeraciones" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#48545f;fontFamily=Arial;fontSize=13;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="30" y="56" width="1360" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="header-line" value="" style="endArrow=none;strokeColor=#b7bec5;strokeWidth=1.2;html=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="30" y="87" as="sourcePoint"/>
+            <mxPoint x="1390" y="87" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CD-E01-code" value="CD-E01" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#48545f;fontFamily=Arial;fontSize=11;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="114" width="330" height="17" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-E01" value="«entity»&#10;Usuario" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;swimlane;horizontal=1;startSize=44;fontStyle=1;verticalAlign=middle;fontSize=14;fillColor=#f2f4f6;swimlaneFillColor=#ffffff;collapsible=0;container=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="135" width="330" height="228" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-E01-attrs" value="- id: Long&#10;- username: String&#10;- passwordHash: String&#10;- nombreCompleto: String&#10;- rol: String&#10;- activo: boolean" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#17212b;fontFamily=Arial;fontSize=13;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="CD-E01">
+          <mxGeometry x="0" y="44" width="330" height="132" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-E01-sep" value="" style="shape=line;strokeColor=#222222;strokeWidth=1.2;html=0;" vertex="1" parent="CD-E01">
+          <mxGeometry x="0" y="175" width="330" height="2" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-E01-ops" value="+ getUsername(): String&#10;+ isActivo(): boolean" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#17212b;fontFamily=Arial;fontSize=13;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="CD-E01">
+          <mxGeometry x="0" y="176" width="330" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-E02-code" value="CD-E02" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#48545f;fontFamily=Arial;fontSize=11;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="450" y="114" width="330" height="17" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-E02" value="«entity»&#10;Estudiante" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;swimlane;horizontal=1;startSize=44;fontStyle=1;verticalAlign=middle;fontSize=14;fillColor=#f2f4f6;swimlaneFillColor=#ffffff;collapsible=0;container=1;" vertex="1" parent="1">
+          <mxGeometry x="450" y="135" width="330" height="208" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-E02-attrs" value="- id: Long&#10;- codigoEstudiante: String&#10;- nombreCompleto: String&#10;- correo: String&#10;- telefono: String" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#17212b;fontFamily=Arial;fontSize=13;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="CD-E02">
+          <mxGeometry x="0" y="44" width="330" height="112" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-E02-sep" value="" style="shape=line;strokeColor=#222222;strokeWidth=1.2;html=0;" vertex="1" parent="CD-E02">
+          <mxGeometry x="0" y="155" width="330" height="2" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-E02-ops" value="+ getCodigoEstudiante(): String&#10;+ getNombreCompleto(): String" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#17212b;fontFamily=Arial;fontSize=13;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="CD-E02">
+          <mxGeometry x="0" y="156" width="330" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-E03-code" value="CD-E03" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#48545f;fontFamily=Arial;fontSize=11;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="1010" y="114" width="350" height="17" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-E03" value="«entity»&#10;Casillero" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;swimlane;horizontal=1;startSize=44;fontStyle=1;verticalAlign=middle;fontSize=14;fillColor=#f2f4f6;swimlaneFillColor=#ffffff;collapsible=0;container=1;" vertex="1" parent="1">
+          <mxGeometry x="1010" y="135" width="350" height="188" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-E03-attrs" value="- id: Long&#10;- codigo: String&#10;- ubicacion: String&#10;- estado: EstadoCasillero" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#17212b;fontFamily=Arial;fontSize=13;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="CD-E03">
+          <mxGeometry x="0" y="44" width="350" height="92" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-E03-sep" value="" style="shape=line;strokeColor=#222222;strokeWidth=1.2;html=0;" vertex="1" parent="CD-E03">
+          <mxGeometry x="0" y="135" width="350" height="2" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-E03-ops" value="+ marcarOcupado(): void&#10;+ estaDisponible(): boolean" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#17212b;fontFamily=Arial;fontSize=13;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="CD-E03">
+          <mxGeometry x="0" y="136" width="350" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-E04-code" value="CD-E04" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#48545f;fontFamily=Arial;fontSize=11;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="450" y="434" width="380" height="17" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-E04" value="«entity»&#10;Alquiler" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;swimlane;horizontal=1;startSize=44;fontStyle=1;verticalAlign=middle;fontSize=14;fillColor=#f2f4f6;swimlaneFillColor=#ffffff;collapsible=0;container=1;" vertex="1" parent="1">
+          <mxGeometry x="450" y="455" width="380" height="208" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-E04-attrs" value="- id: Long&#10;- fechaInicio: LocalDate&#10;- fechaFin: LocalDate&#10;- importePactado: BigDecimal&#10;- estado: EstadoAlquiler" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#17212b;fontFamily=Arial;fontSize=13;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="CD-E04">
+          <mxGeometry x="0" y="44" width="380" height="112" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-E04-sep" value="" style="shape=line;strokeColor=#222222;strokeWidth=1.2;html=0;" vertex="1" parent="CD-E04">
+          <mxGeometry x="0" y="155" width="380" height="2" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-E04-ops" value="+ getImportePactado(): BigDecimal&#10;+ estaActivo(): boolean" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#17212b;fontFamily=Arial;fontSize=13;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="CD-E04">
+          <mxGeometry x="0" y="156" width="380" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-E05-code" value="CD-E05" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#48545f;fontFamily=Arial;fontSize=11;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="1010" y="434" width="350" height="17" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-E05" value="«entity»&#10;Pago" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;swimlane;horizontal=1;startSize=44;fontStyle=1;verticalAlign=middle;fontSize=14;fillColor=#f2f4f6;swimlaneFillColor=#ffffff;collapsible=0;container=1;" vertex="1" parent="1">
+          <mxGeometry x="1010" y="455" width="350" height="188" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-E05-attrs" value="- id: Long&#10;- monto: BigDecimal&#10;- fechaPago: LocalDateTime&#10;- observacion: String" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#17212b;fontFamily=Arial;fontSize=13;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="CD-E05">
+          <mxGeometry x="0" y="44" width="350" height="92" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-E05-sep" value="" style="shape=line;strokeColor=#222222;strokeWidth=1.2;html=0;" vertex="1" parent="CD-E05">
+          <mxGeometry x="0" y="135" width="350" height="2" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-E05-ops" value="+ getMonto(): BigDecimal&#10;+ getFechaPago(): LocalDateTime" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#17212b;fontFamily=Arial;fontSize=13;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="CD-E05">
+          <mxGeometry x="0" y="136" width="350" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="ENUM-CAS-code" value="ENUM-CAS" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#48545f;fontFamily=Arial;fontSize=11;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="1010" y="744" width="350" height="17" as="geometry"/>
+        </mxCell>
+        <mxCell id="ENUM-CAS" value="«enumeration»&#10;EstadoCasillero" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;swimlane;horizontal=1;startSize=44;fontStyle=1;verticalAlign=middle;fontSize=14;fillColor=#f2f4f6;swimlaneFillColor=#ffffff;collapsible=0;container=1;" vertex="1" parent="1">
+          <mxGeometry x="1010" y="765" width="350" height="116" as="geometry"/>
+        </mxCell>
+        <mxCell id="ENUM-CAS-attrs" value="DISPONIBLE&#10;OCUPADO&#10;INACTIVO" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#17212b;fontFamily=Arial;fontSize=13;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="ENUM-CAS">
+          <mxGeometry x="0" y="44" width="350" height="72" as="geometry"/>
+        </mxCell>
+        <mxCell id="ENUM-ALQ-code" value="ENUM-ALQ" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#48545f;fontFamily=Arial;fontSize=11;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="744" width="330" height="17" as="geometry"/>
+        </mxCell>
+        <mxCell id="ENUM-ALQ" value="«enumeration»&#10;EstadoAlquiler" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;swimlane;horizontal=1;startSize=44;fontStyle=1;verticalAlign=middle;fontSize=14;fillColor=#f2f4f6;swimlaneFillColor=#ffffff;collapsible=0;container=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="765" width="330" height="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="ENUM-ALQ-attrs" value="ACTIVO&#10;FINALIZADO" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#17212b;fontFamily=Arial;fontSize=13;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="ENUM-ALQ">
+          <mxGeometry x="0" y="44" width="330" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge1" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#222222;strokeWidth=1.3;exitX=0.5757575757575758;exitY=1;entryX=0.5;entryY=0;endArrow=none;" edge="1" parent="1" source="CD-E02" target="CD-E04">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge1-mult0" value="1" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#17212b;fontFamily=Arial;fontSize=13;fontStyle=0;align=center;verticalAlign=middle;spacingLeft=0;" vertex="1" parent="1">
+          <mxGeometry x="649.0" y="343" width="45" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge1-mult1" value="0..*" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#17212b;fontFamily=Arial;fontSize=13;fontStyle=0;align=center;verticalAlign=middle;spacingLeft=0;" vertex="1" parent="1">
+          <mxGeometry x="648.0" y="432" width="45" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge2" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#222222;strokeWidth=1.3;exitX=0.5;exitY=1;entryX=1;entryY=0.2;endArrow=none;" edge="1" parent="1" source="CD-E03" target="CD-E04">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1185" y="400"/>
+              <mxPoint x="910" y="400"/>
+              <mxPoint x="910" y="496.6"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge2-mult0" value="1" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#17212b;fontFamily=Arial;fontSize=13;fontStyle=0;align=center;verticalAlign=middle;spacingLeft=0;" vertex="1" parent="1">
+          <mxGeometry x="1191.0" y="323" width="45" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge2-mult1" value="0..*" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#17212b;fontFamily=Arial;fontSize=13;fontStyle=0;align=center;verticalAlign=middle;spacingLeft=0;" vertex="1" parent="1">
+          <mxGeometry x="836" y="473.6" width="45" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge3" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#222222;strokeWidth=1.3;exitX=1;exitY=0.62;entryX=0;entryY=0.6859574468085107;endArrow=none;" edge="1" parent="1" source="CD-E04" target="CD-E05">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge3-mult0" value="1" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#17212b;fontFamily=Arial;fontSize=13;fontStyle=0;align=center;verticalAlign=middle;spacingLeft=0;" vertex="1" parent="1">
+          <mxGeometry x="833" y="559.96" width="45" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge3-mult1" value="0..*" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#17212b;fontFamily=Arial;fontSize=13;fontStyle=0;align=center;verticalAlign=middle;spacingLeft=0;" vertex="1" parent="1">
+          <mxGeometry x="960" y="559.96" width="45" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge4" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#222222;strokeWidth=1.3;exitX=1;exitY=0.5;entryX=1;entryY=0.5;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1" source="CD-E03" target="ENUM-CAS">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1390" y="242"/>
+              <mxPoint x="1390" y="830"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge5" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#222222;strokeWidth=1.3;exitX=0;exitY=0.5;entryX=0.5;entryY=0;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1" source="CD-E04" target="ENUM-ALQ">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="205" y="570"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="domain-note" value="Asociaciones de historial: cada alquiler pertenece a un estudiante y un casillero; cada pago pertenece a un alquiler.&#10;No se presupone borrado en cascada de pagos." style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#48545f;fontFamily=Arial;fontSize=13;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="35" y="905" width="1350" height="40" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page-class-Diseño-Java-administración-y-seguridad" name="class · Diseño Java — administración y seguridad">
+    <mxGraphModel dx="0" dy="0" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1570" pageHeight="820" math="0" shadow="0" background="#ffffff">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="class · Diseño Java — administración y seguridad" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#17212b;fontFamily=Arial;fontSize=22;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="30" y="22" width="1510" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="subtitle" value="Vista 2 de 4 | controladores, servicios y repositorios de administración" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#48545f;fontFamily=Arial;fontSize=13;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="30" y="56" width="1510" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="header-line" value="" style="endArrow=none;strokeColor=#b7bec5;strokeWidth=1.2;html=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="30" y="87" as="sourcePoint"/>
+            <mxPoint x="1540" y="87" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c" value="controller / config" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#17212b;fontFamily=Arial;fontSize=16;fontStyle=1;align=center;verticalAlign=middle;spacingLeft=0;" vertex="1" parent="1">
+          <mxGeometry x="35" y="100" width="460" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="s" value="service" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#17212b;fontFamily=Arial;fontSize=16;fontStyle=1;align=center;verticalAlign=middle;spacingLeft=0;" vertex="1" parent="1">
+          <mxGeometry x="555" y="100" width="460" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="r" value="repository" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#17212b;fontFamily=Arial;fontSize=16;fontStyle=1;align=center;verticalAlign=middle;spacingLeft=0;" vertex="1" parent="1">
+          <mxGeometry x="1075" y="100" width="460" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-W01-code" value="CD-W01" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#48545f;fontFamily=Arial;fontSize=11;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="35" y="134" width="460" height="17" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-W01" value="«controller»&#10;AuthController" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;swimlane;horizontal=1;startSize=44;fontStyle=1;verticalAlign=middle;fontSize=14;fillColor=#f2f4f6;swimlaneFillColor=#ffffff;collapsible=0;container=1;" vertex="1" parent="1">
+          <mxGeometry x="35" y="155" width="460" height="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-W01-ops" value="+ login(): String&#10;+ panel(): String" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#17212b;fontFamily=Arial;fontSize=13;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="CD-W01">
+          <mxGeometry x="0" y="44" width="460" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-SEC01-code" value="CD-SEC01" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#48545f;fontFamily=Arial;fontSize=11;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="555" y="134" width="460" height="17" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-SEC01" value="«configuration»&#10;SecurityConfig" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;swimlane;horizontal=1;startSize=44;fontStyle=1;verticalAlign=middle;fontSize=14;fillColor=#f2f4f6;swimlaneFillColor=#ffffff;collapsible=0;container=1;" vertex="1" parent="1">
+          <mxGeometry x="555" y="155" width="460" height="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-SEC01-ops" value="+ securityFilterChain(http: HttpSecurity): SecurityFilterChain&#10;+ passwordEncoder(): PasswordEncoder" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#17212b;fontFamily=Arial;fontSize=13;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="CD-SEC01">
+          <mxGeometry x="0" y="44" width="460" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-R01-code" value="CD-R01" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#48545f;fontFamily=Arial;fontSize=11;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="1075" y="134" width="460" height="17" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-R01" value="«interface»&#10;UsuarioRepository" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;swimlane;horizontal=1;startSize=44;fontStyle=1;verticalAlign=middle;fontSize=14;fillColor=#f2f4f6;swimlaneFillColor=#ffffff;collapsible=0;container=1;" vertex="1" parent="1">
+          <mxGeometry x="1075" y="155" width="460" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-R01-ops" value="+ findByUsername(username: String): Optional&lt;Usuario&gt;" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#17212b;fontFamily=Arial;fontSize=13;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="CD-R01">
+          <mxGeometry x="0" y="44" width="460" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-W02-code" value="CD-W02" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#48545f;fontFamily=Arial;fontSize=11;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="35" y="344" width="460" height="17" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-W02" value="«controller»&#10;EstudianteController" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;swimlane;horizontal=1;startSize=44;fontStyle=1;verticalAlign=middle;fontSize=14;fillColor=#f2f4f6;swimlaneFillColor=#ffffff;collapsible=0;container=1;" vertex="1" parent="1">
+          <mxGeometry x="35" y="365" width="460" height="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-W02-ops" value="+ listar(model: Model): String&#10;+ registrar(est: Estudiante, res: BindingResult): String" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#17212b;fontFamily=Arial;fontSize=13;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="CD-W02">
+          <mxGeometry x="0" y="44" width="460" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-S01-code" value="CD-S01" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#48545f;fontFamily=Arial;fontSize=11;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="555" y="344" width="460" height="17" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-S01" value="«service»&#10;EstudianteService" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;swimlane;horizontal=1;startSize=44;fontStyle=1;verticalAlign=middle;fontSize=14;fillColor=#f2f4f6;swimlaneFillColor=#ffffff;collapsible=0;container=1;" vertex="1" parent="1">
+          <mxGeometry x="555" y="365" width="460" height="116" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-S01-ops" value="+ registrarEstudiante(est: Estudiante): Estudiante&#10;+ listarEstudiantes(): List&lt;Estudiante&gt;&#10;+ buscarPorId(id: Long): Estudiante" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#17212b;fontFamily=Arial;fontSize=13;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="CD-S01">
+          <mxGeometry x="0" y="44" width="460" height="72" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-R02-code" value="CD-R02" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#48545f;fontFamily=Arial;fontSize=11;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="1075" y="344" width="460" height="17" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-R02" value="«interface»&#10;EstudianteRepository" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;swimlane;horizontal=1;startSize=44;fontStyle=1;verticalAlign=middle;fontSize=14;fillColor=#f2f4f6;swimlaneFillColor=#ffffff;collapsible=0;container=1;" vertex="1" parent="1">
+          <mxGeometry x="1075" y="365" width="460" height="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-R02-ops" value="+ existsByCodigoEstudiante(codigo: String): boolean&#10;+ findByCodigoEstudiante(codigo: String): Optional&lt;Estudiante&gt;" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#17212b;fontFamily=Arial;fontSize=13;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="CD-R02">
+          <mxGeometry x="0" y="44" width="460" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-W03-code" value="CD-W03" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#48545f;fontFamily=Arial;fontSize=11;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="35" y="564" width="460" height="17" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-W03" value="«controller»&#10;CasilleroController" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;swimlane;horizontal=1;startSize=44;fontStyle=1;verticalAlign=middle;fontSize=14;fillColor=#f2f4f6;swimlaneFillColor=#ffffff;collapsible=0;container=1;" vertex="1" parent="1">
+          <mxGeometry x="35" y="585" width="460" height="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-W03-ops" value="+ listar(model: Model): String&#10;+ registrar(cas: Casillero, res: BindingResult): String" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#17212b;fontFamily=Arial;fontSize=13;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="CD-W03">
+          <mxGeometry x="0" y="44" width="460" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-S02-code" value="CD-S02" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#48545f;fontFamily=Arial;fontSize=11;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="555" y="564" width="460" height="17" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-S02" value="«service»&#10;CasilleroService" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;swimlane;horizontal=1;startSize=44;fontStyle=1;verticalAlign=middle;fontSize=14;fillColor=#f2f4f6;swimlaneFillColor=#ffffff;collapsible=0;container=1;" vertex="1" parent="1">
+          <mxGeometry x="555" y="585" width="460" height="116" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-S02-ops" value="+ registrarCasillero(cas: Casillero): Casillero&#10;+ listarCasilleros(): List&lt;Casillero&gt;&#10;+ listarDisponibles(): List&lt;Casillero&gt;" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#17212b;fontFamily=Arial;fontSize=13;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="CD-S02">
+          <mxGeometry x="0" y="44" width="460" height="72" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-R03-code" value="CD-R03" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#48545f;fontFamily=Arial;fontSize=11;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="1075" y="564" width="460" height="17" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-R03" value="«interface»&#10;CasilleroRepository" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;swimlane;horizontal=1;startSize=44;fontStyle=1;verticalAlign=middle;fontSize=14;fillColor=#f2f4f6;swimlaneFillColor=#ffffff;collapsible=0;container=1;" vertex="1" parent="1">
+          <mxGeometry x="1075" y="585" width="460" height="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-R03-ops" value="+ existsByCodigo(codigo: String): boolean&#10;+ findByEstado(estado: EstadoCasillero): List&lt;Casillero&gt;" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#17212b;fontFamily=Arial;fontSize=13;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="CD-R03">
+          <mxGeometry x="0" y="44" width="460" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge1" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#222222;strokeWidth=1.3;exitX=1;exitY=0.5;entryX=0;entryY=0.5;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1" source="CD-SEC01" target="CD-R01">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge2" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#222222;strokeWidth=1.3;exitX=1;exitY=0.5;entryX=0;entryY=0.5;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1" source="CD-W02" target="CD-S01">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge3" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#222222;strokeWidth=1.3;exitX=1;exitY=0.5;entryX=0;entryY=0.5;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1" source="CD-S01" target="CD-R02">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge4" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#222222;strokeWidth=1.3;exitX=1;exitY=0.5;entryX=0;entryY=0.5;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1" source="CD-W03" target="CD-S02">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge5" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#222222;strokeWidth=1.3;exitX=1;exitY=0.5;entryX=0;entryY=0.5;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1" source="CD-S02" target="CD-R03">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="note-admin" value="AuthController presenta las vistas; Spring Security procesa la autenticación. Los repositorios se especializan por entidad del dominio (vista 1)." style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#48545f;fontFamily=Arial;fontSize=13;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="35" y="759" width="1500" height="38" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page-class-Diseño-Java-alquileres-pagos-y-deuda" name="class · Diseño Java — alquileres, pagos y deuda">
+    <mxGraphModel dx="0" dy="0" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1780" pageHeight="1140" math="0" shadow="0" background="#ffffff">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="class · Diseño Java — alquileres, pagos y deuda" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#17212b;fontFamily=Arial;fontSize=22;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="30" y="22" width="1720" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="subtitle" value="Vista 3 de 4 | servicios financieros y dependencias de persistencia" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#48545f;fontFamily=Arial;fontSize=13;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="30" y="56" width="1720" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="header-line" value="" style="endArrow=none;strokeColor=#b7bec5;strokeWidth=1.2;html=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="30" y="87" as="sourcePoint"/>
+            <mxPoint x="1750" y="87" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CD-W04-code" value="CD-W04" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#48545f;fontFamily=Arial;fontSize=11;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="35" y="329" width="500" height="17" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-W04" value="«controller»&#10;AlquilerPagoController" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;swimlane;horizontal=1;startSize=44;fontStyle=1;verticalAlign=middle;fontSize=14;fillColor=#f2f4f6;swimlaneFillColor=#ffffff;collapsible=0;container=1;" vertex="1" parent="1">
+          <mxGeometry x="35" y="350" width="500" height="116" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-W04-ops" value="+ asignarCasillero(estId: Long, casId: Long, imp: BigDecimal): String&#10;+ registrarPago(alqId: Long, monto: BigDecimal, obs: String): String&#10;+ consultarDeudas(estId: Long, model: Model): String" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#17212b;fontFamily=Arial;fontSize=13;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="CD-W04">
+          <mxGeometry x="0" y="44" width="500" height="72" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-S03-code" value="CD-S03" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#48545f;fontFamily=Arial;fontSize=11;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="620" y="134" width="550" height="17" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-S03" value="«service»&#10;AlquilerService" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;swimlane;horizontal=1;startSize=44;fontStyle=1;verticalAlign=middle;fontSize=14;fillColor=#f2f4f6;swimlaneFillColor=#ffffff;collapsible=0;container=1;" vertex="1" parent="1">
+          <mxGeometry x="620" y="155" width="550" height="116" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-S03-ops" value="+ asignarCasillero(estId: Long, casId: Long, imp: BigDecimal, ini: LocalDate, fin:&#10;    LocalDate): Alquiler&#10;+ listarActivos(): List&lt;Alquiler&gt;" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#17212b;fontFamily=Arial;fontSize=13;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="CD-S03">
+          <mxGeometry x="0" y="44" width="550" height="72" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-S04-code" value="CD-S04" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#48545f;fontFamily=Arial;fontSize=11;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="620" y="449" width="550" height="17" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-S04" value="«service»&#10;PagoService" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;swimlane;horizontal=1;startSize=44;fontStyle=1;verticalAlign=middle;fontSize=14;fillColor=#f2f4f6;swimlaneFillColor=#ffffff;collapsible=0;container=1;" vertex="1" parent="1">
+          <mxGeometry x="620" y="470" width="550" height="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-S04-ops" value="+ registrarPago(alquilerId: Long, monto: BigDecimal, obs: String): Pago&#10;+ listarPorAlquiler(alquilerId: Long): List&lt;Pago&gt;" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#17212b;fontFamily=Arial;fontSize=13;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="CD-S04">
+          <mxGeometry x="0" y="44" width="550" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-S05-code" value="CD-S05" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#48545f;fontFamily=Arial;fontSize=11;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="620" y="769" width="550" height="17" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-S05" value="«service»&#10;DeudaService" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;swimlane;horizontal=1;startSize=44;fontStyle=1;verticalAlign=middle;fontSize=14;fillColor=#f2f4f6;swimlaneFillColor=#ffffff;collapsible=0;container=1;" vertex="1" parent="1">
+          <mxGeometry x="620" y="790" width="550" height="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-S05-ops" value="+ calcularDeudaAlquiler(alquilerId: Long): BigDecimal&#10;+ calcularDeudaEstudiante(estudianteId: Long): BigDecimal" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#17212b;fontFamily=Arial;fontSize=13;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="CD-S05">
+          <mxGeometry x="0" y="44" width="550" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-R02-code" value="CD-R02" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#48545f;fontFamily=Arial;fontSize=11;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="1255" y="124" width="490" height="17" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-R02" value="«interface»&#10;EstudianteRepository" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;swimlane;horizontal=1;startSize=44;fontStyle=1;verticalAlign=middle;fontSize=14;fillColor=#f2f4f6;swimlaneFillColor=#ffffff;collapsible=0;container=1;" vertex="1" parent="1">
+          <mxGeometry x="1255" y="145" width="490" height="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-R02-ops" value="+ existsByCodigoEstudiante(codigo: String): boolean&#10;+ findByCodigoEstudiante(codigo: String): Optional&lt;Estudiante&gt;" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#17212b;fontFamily=Arial;fontSize=13;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="CD-R02">
+          <mxGeometry x="0" y="44" width="490" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-R03-code" value="CD-R03" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#48545f;fontFamily=Arial;fontSize=11;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="1255" y="339" width="490" height="17" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-R03" value="«interface»&#10;CasilleroRepository" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;swimlane;horizontal=1;startSize=44;fontStyle=1;verticalAlign=middle;fontSize=14;fillColor=#f2f4f6;swimlaneFillColor=#ffffff;collapsible=0;container=1;" vertex="1" parent="1">
+          <mxGeometry x="1255" y="360" width="490" height="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-R03-ops" value="+ existsByCodigo(codigo: String): boolean&#10;+ findByEstado(estado: EstadoCasillero): List&lt;Casillero&gt;" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#17212b;fontFamily=Arial;fontSize=13;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="CD-R03">
+          <mxGeometry x="0" y="44" width="490" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-R04-code" value="CD-R04" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#48545f;fontFamily=Arial;fontSize=11;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="1255" y="559" width="490" height="17" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-R04" value="«interface»&#10;AlquilerRepository" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;swimlane;horizontal=1;startSize=44;fontStyle=1;verticalAlign=middle;fontSize=14;fillColor=#f2f4f6;swimlaneFillColor=#ffffff;collapsible=0;container=1;" vertex="1" parent="1">
+          <mxGeometry x="1255" y="580" width="490" height="116" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-R04-ops" value="+ existsByCasilleroIdAndEstado(casId: Long, est: EstadoAlquiler): boolean&#10;+ findByIdForUpdate(id: Long): Optional&lt;Alquiler&gt;&#10;+ findByEstudianteId(estId: Long): List&lt;Alquiler&gt;" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#17212b;fontFamily=Arial;fontSize=13;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="CD-R04">
+          <mxGeometry x="0" y="44" width="490" height="72" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-R05-code" value="CD-R05" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#48545f;fontFamily=Arial;fontSize=11;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="1255" y="834" width="490" height="17" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-R05" value="«interface»&#10;PagoRepository" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;swimlane;horizontal=1;startSize=44;fontStyle=1;verticalAlign=middle;fontSize=14;fillColor=#f2f4f6;swimlaneFillColor=#ffffff;collapsible=0;container=1;" vertex="1" parent="1">
+          <mxGeometry x="1255" y="855" width="490" height="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-R05-ops" value="+ findByAlquilerIdOrderByFechaPagoAsc(alqId: Long): List&lt;Pago&gt;&#10;+ sumMontoByAlquilerId(alqId: Long): BigDecimal" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#17212b;fontFamily=Arial;fontSize=13;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="CD-R05">
+          <mxGeometry x="0" y="44" width="490" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge1" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#222222;strokeWidth=1.3;exitX=1;exitY=0.25;entryX=0;entryY=0.5;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1" source="CD-W04" target="CD-S03">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="565.5" y="379.0"/>
+              <mxPoint x="565.5" y="213.0"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge2" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#222222;strokeWidth=1.3;exitX=1;exitY=0.5;entryX=0;entryY=0.5;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1" source="CD-W04" target="CD-S04">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="576.0" y="408.0"/>
+              <mxPoint x="576.0" y="518.0"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge3" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#222222;strokeWidth=1.3;exitX=1;exitY=0.75;entryX=0;entryY=0.5;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1" source="CD-W04" target="CD-S05">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="586.5" y="437.0"/>
+              <mxPoint x="586.5" y="838.0"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge4" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#222222;strokeWidth=1.3;exitX=1;exitY=0.25;entryX=0;entryY=0.35;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1" source="CD-S03" target="CD-R02">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1190" y="184.0"/>
+              <mxPoint x="1190" y="178.6"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge5" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#222222;strokeWidth=1.3;exitX=1;exitY=0.5;entryX=0;entryY=0.3;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1" source="CD-S03" target="CD-R03">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1204" y="213.0"/>
+              <mxPoint x="1204" y="388.8"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge6" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#222222;strokeWidth=1.3;exitX=1;exitY=0.75;entryX=0;entryY=0.2;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1" source="CD-S03" target="CD-R04">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1218" y="242.0"/>
+              <mxPoint x="1218" y="603.2"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge7" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#222222;strokeWidth=1.3;exitX=1;exitY=0.25;entryX=0;entryY=0.45;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1" source="CD-S04" target="CD-R04">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1194" y="494.0"/>
+              <mxPoint x="1194" y="632.2"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge8" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#222222;strokeWidth=1.3;exitX=1;exitY=0.7;entryX=0;entryY=0.25;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1" source="CD-S04" target="CD-R05">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1225" y="537.2"/>
+              <mxPoint x="1225" y="879.0"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge9" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#222222;strokeWidth=1.3;exitX=1;exitY=0.2;entryX=0;entryY=0.75;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1" source="CD-S05" target="CD-R02">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1237" y="809.2"/>
+              <mxPoint x="1237" y="217.0"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge10" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#222222;strokeWidth=1.3;exitX=1;exitY=0.45;entryX=0;entryY=0.75;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1" source="CD-S05" target="CD-R04">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1213" y="833.2"/>
+              <mxPoint x="1213" y="667.0"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge11" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#222222;strokeWidth=1.3;exitX=1;exitY=0.72;entryX=0;entryY=0.75;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1" source="CD-S05" target="CD-R05">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1198" y="859.12"/>
+              <mxPoint x="1198" y="927.0"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge12" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#222222;strokeWidth=1.3;exitX=0.5;exitY=1;entryX=0.5;entryY=0;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1" source="CD-S04" target="CD-S05">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="financial-note" value="PagoService y DeudaService: módulos para McCabe. Las clases de repositorio compartidas conservan su identidad entre vistas.&#10;Las firmas conservan el diseño recibido; los parámetros de fechas de asignación requieren conciliación antes de implementar." style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#48545f;fontFamily=Arial;fontSize=13;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="35" y="1060" width="1700" height="55" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page-class-Diseño-Java-persistencia-y-entidades" name="class · Diseño Java — persistencia y entidades">
+    <mxGraphModel dx="0" dy="0" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1150" pageHeight="855" math="0" shadow="0" background="#ffffff">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="class · Diseño Java — persistencia y entidades" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#17212b;fontFamily=Arial;fontSize=22;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="30" y="22" width="1090" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="subtitle" value="Vista 4 de 4 | dependencias de tipo de los repositorios Spring Data JPA" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#48545f;fontFamily=Arial;fontSize=13;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="30" y="56" width="1090" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="header-line" value="" style="endArrow=none;strokeColor=#b7bec5;strokeWidth=1.2;html=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="30" y="87" as="sourcePoint"/>
+            <mxPoint x="1120" y="87" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="repo-col" value="repository · interfaces" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#17212b;fontFamily=Arial;fontSize=16;fontStyle=1;align=center;verticalAlign=middle;spacingLeft=0;" vertex="1" parent="1">
+          <mxGeometry x="60" y="102" width="445" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="model-col" value="model · entidades JPA" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#17212b;fontFamily=Arial;fontSize=16;fontStyle=1;align=center;verticalAlign=middle;spacingLeft=0;" vertex="1" parent="1">
+          <mxGeometry x="645" y="102" width="445" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-R01-code" value="CD-R01" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#48545f;fontFamily=Arial;fontSize=11;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="60" y="139" width="445" height="17" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-R01" value="«interface»&#10;UsuarioRepository" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;swimlane;horizontal=1;startSize=44;fontStyle=1;verticalAlign=middle;fontSize=14;fillColor=#f2f4f6;swimlaneFillColor=#ffffff;collapsible=0;container=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="160" width="445" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-E01-code" value="CD-E01" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#48545f;fontFamily=Arial;fontSize=11;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="645" y="139" width="445" height="17" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-E01" value="«entity»&#10;Usuario" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;swimlane;horizontal=1;startSize=44;fontStyle=1;verticalAlign=middle;fontSize=14;fillColor=#f2f4f6;swimlaneFillColor=#ffffff;collapsible=0;container=1;" vertex="1" parent="1">
+          <mxGeometry x="645" y="160" width="445" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge1" value="«use»" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#222222;strokeWidth=1.3;exitX=1;exitY=0.5;entryX=0;entryY=0.5;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1" source="CD-R01" target="CD-E01">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-R02-code" value="CD-R02" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#48545f;fontFamily=Arial;fontSize=11;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="60" y="266" width="445" height="17" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-R02" value="«interface»&#10;EstudianteRepository" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;swimlane;horizontal=1;startSize=44;fontStyle=1;verticalAlign=middle;fontSize=14;fillColor=#f2f4f6;swimlaneFillColor=#ffffff;collapsible=0;container=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="287" width="445" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-E02-code" value="CD-E02" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#48545f;fontFamily=Arial;fontSize=11;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="645" y="266" width="445" height="17" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-E02" value="«entity»&#10;Estudiante" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;swimlane;horizontal=1;startSize=44;fontStyle=1;verticalAlign=middle;fontSize=14;fillColor=#f2f4f6;swimlaneFillColor=#ffffff;collapsible=0;container=1;" vertex="1" parent="1">
+          <mxGeometry x="645" y="287" width="445" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge2" value="«use»" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#222222;strokeWidth=1.3;exitX=1;exitY=0.5;entryX=0;entryY=0.5;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1" source="CD-R02" target="CD-E02">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-R03-code" value="CD-R03" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#48545f;fontFamily=Arial;fontSize=11;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="60" y="393" width="445" height="17" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-R03" value="«interface»&#10;CasilleroRepository" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;swimlane;horizontal=1;startSize=44;fontStyle=1;verticalAlign=middle;fontSize=14;fillColor=#f2f4f6;swimlaneFillColor=#ffffff;collapsible=0;container=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="414" width="445" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-E03-code" value="CD-E03" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#48545f;fontFamily=Arial;fontSize=11;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="645" y="393" width="445" height="17" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-E03" value="«entity»&#10;Casillero" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;swimlane;horizontal=1;startSize=44;fontStyle=1;verticalAlign=middle;fontSize=14;fillColor=#f2f4f6;swimlaneFillColor=#ffffff;collapsible=0;container=1;" vertex="1" parent="1">
+          <mxGeometry x="645" y="414" width="445" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge3" value="«use»" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#222222;strokeWidth=1.3;exitX=1;exitY=0.5;entryX=0;entryY=0.5;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1" source="CD-R03" target="CD-E03">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-R04-code" value="CD-R04" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#48545f;fontFamily=Arial;fontSize=11;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="60" y="520" width="445" height="17" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-R04" value="«interface»&#10;AlquilerRepository" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;swimlane;horizontal=1;startSize=44;fontStyle=1;verticalAlign=middle;fontSize=14;fillColor=#f2f4f6;swimlaneFillColor=#ffffff;collapsible=0;container=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="541" width="445" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-E04-code" value="CD-E04" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#48545f;fontFamily=Arial;fontSize=11;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="645" y="520" width="445" height="17" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-E04" value="«entity»&#10;Alquiler" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;swimlane;horizontal=1;startSize=44;fontStyle=1;verticalAlign=middle;fontSize=14;fillColor=#f2f4f6;swimlaneFillColor=#ffffff;collapsible=0;container=1;" vertex="1" parent="1">
+          <mxGeometry x="645" y="541" width="445" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge4" value="«use»" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#222222;strokeWidth=1.3;exitX=1;exitY=0.5;entryX=0;entryY=0.5;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1" source="CD-R04" target="CD-E04">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-R05-code" value="CD-R05" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#48545f;fontFamily=Arial;fontSize=11;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="60" y="647" width="445" height="17" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-R05" value="«interface»&#10;PagoRepository" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;swimlane;horizontal=1;startSize=44;fontStyle=1;verticalAlign=middle;fontSize=14;fillColor=#f2f4f6;swimlaneFillColor=#ffffff;collapsible=0;container=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="668" width="445" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-E05-code" value="CD-E05" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#48545f;fontFamily=Arial;fontSize=11;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="645" y="647" width="445" height="17" as="geometry"/>
+        </mxCell>
+        <mxCell id="CD-E05" value="«entity»&#10;Pago" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=14;strokeColor=#222222;fontColor=#17212b;fillColor=#ffffff;strokeWidth=1.3;swimlane;horizontal=1;startSize=44;fontStyle=1;verticalAlign=middle;fontSize=14;fillColor=#f2f4f6;swimlaneFillColor=#ffffff;collapsible=0;container=1;" vertex="1" parent="1">
+          <mxGeometry x="645" y="668" width="445" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge5" value="«use»" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#222222;strokeWidth=1.3;exitX=1;exitY=0.5;entryX=0;entryY=0.5;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1" source="CD-R05" target="CD-E05">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="persistence-note" value="Vista de dependencias de tipo; atributos y operaciones se detallan en las otras vistas del mismo archivo." style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#48545f;fontFamily=Arial;fontSize=13;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="45" y="800" width="1060" height="30" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Iniciar sesión')}"></head>
+<body class="lc-login d-flex align-items-center min-vh-100 py-4">
+<main id="contenido-principal" class="container">
+    <section class="lc-panel lc-login-card" aria-labelledby="login-title">
+        <header class="lc-login-header px-4 py-3">
+            <h1 id="login-title" class="lc-brand-lockup h4 mb-0">
+                <span th:replace="~{fragments/layout :: brandMark}"></span>
+                <span>LockerControl</span>
+            </h1>
+        </header>
+        <div class="p-4">
+
+            <div th:if="${param.error}" class="alert alert-danger py-2 small" role="alert">
+                Usuario o contraseña incorrectos.
+            </div>
+            <div th:if="${param.logout}" class="alert alert-info py-2 small" role="alert">
+                Sesión cerrada correctamente.
+            </div>
+
+            <form th:action="@{/login}" method="post" novalidate>
+                <div class="lc-login-fields mb-4">
+                    <div class="lc-login-field">
+                        <label for="username" class="form-label fw-semibold">Usuario</label>
+                        <input type="text" id="username" name="username" class="form-control"
+                               autocomplete="username" required autofocus>
+                    </div>
+                    <div class="lc-login-field">
+                        <label for="password" class="form-label fw-semibold">Contraseña</label>
+                        <input type="password" id="password" name="password" class="form-control"
+                               autocomplete="current-password" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Iniciar sesión</button>
+            </form>
+        </div>
+    </section>
+</main>
+</body>
+</html>

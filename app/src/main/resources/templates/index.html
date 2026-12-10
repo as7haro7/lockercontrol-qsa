@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Panel de control')}"></head>
+<body>
+<div class="lc-shell">
+    <th:block th:replace="~{fragments/layout :: sidebar('inicio')}"></th:block>
+
+    <div class="lc-workspace">
+        <main id="contenido-principal" class="lc-main">
+            <th:block th:replace="~{fragments/layout :: workspaceHeader(~{::pageHeading})}">
+            <div th:fragment="pageHeading" class="lc-page-header">
+                <h1 class="lc-page-title mb-0">Panel de control</h1>
+                <p class="lc-page-subtitle mb-0 num">
+                    Actualizado <time th:datetime="${fechaHoraActual}" th:text="${#temporals.format(fechaHoraActual, 'dd/MM · HH:mm')}">10/12 · 04:35</time>
+                </p>
+            </div>
+            </th:block>
+
+            <div class="lc-main-inner">
+
+            <dl class="lc-kpi-grid mb-4">
+                <div class="lc-panel lc-kpi lc-kpi-debt">
+                    <dt class="lc-stat-label">Deuda pendiente</dt>
+                    <dd class="lc-stat-value num mb-0" th:text="${#numbers.formatDecimal(deudaPendienteTotal, 1, 'NONE', 2, 'POINT') + ' BOB'}">0</dd>
+                    <dd class="lc-stat-hint num mb-0" th:text="${alquileresConDeuda + ' con saldo'}">0</dd>
+                </div>
+                <div class="lc-panel lc-kpi lc-kpi-collected">
+                    <dt class="lc-stat-label">Recaudado</dt>
+                    <dd class="lc-stat-value num mb-0" th:text="${#numbers.formatDecimal(totalRecaudado, 1, 'NONE', 2, 'POINT') + ' BOB'}">0</dd>
+                    <dd class="lc-stat-hint num mb-0" th:text="${'de ' + #numbers.formatDecimal(totalPactado, 1, 'NONE', 2, 'POINT') + ' BOB'}">0</dd>
+                </div>
+                <div class="lc-panel lc-kpi">
+                    <dt class="lc-stat-label">Disponibles</dt>
+                    <dd class="lc-stat-value num mb-0" th:text="${casillerosDisponibles + ' / ' + totalCasilleros}">0</dd>
+                    <dd class="lc-stat-hint num mb-0" th:text="${casillerosOcupados + ' ocupados'}">0</dd>
+                </div>
+                <div class="lc-panel lc-kpi">
+                    <dt class="lc-stat-label">Alquileres activos</dt>
+                    <dd class="lc-stat-value num mb-0" th:text="${alquileresActivos}">0</dd>
+                    <dd class="lc-stat-hint num mb-0" th:text="${totalEstudiantes + ' estudiantes'}">0</dd>
+                </div>
+            </dl>
+
+            <div class="lc-chart-grid mb-4">
+                <section class="lc-panel lc-chart" aria-labelledby="titulo-cobranza">
+                    <div class="lc-chart-heading">
+                        <h2 id="titulo-cobranza" class="lc-section-title mb-0">Cobranza</h2>
+                        <div class="lc-chart-caption"><strong class="num" th:text="${porcentajeCobrado + '%'}">0%</strong> recaudado</div>
+                    </div>
+                    <dl class="lc-column-chart mb-0">
+                        <div class="lc-chart-column">
+                            <dt>Pactado</dt>
+                            <dd class="num mb-0" th:text="${#numbers.formatDecimal(totalPactado, 1, 'NONE', 2, 'POINT') + ' BOB'}">0.00 BOB</dd>
+                            <dd class="lc-column-track mb-0" aria-hidden="true">
+                                <span class="lc-column-bar lc-column-pactado" th:if="${totalPactado.signum() > 0}" style="--lc-value:100%"></span>
+                            </dd>
+                        </div>
+                        <div class="lc-chart-column">
+                            <dt>Recaudado</dt>
+                            <dd class="num mb-0" th:text="${#numbers.formatDecimal(totalRecaudado, 1, 'NONE', 2, 'POINT') + ' BOB'}">0.00 BOB</dd>
+                            <dd class="lc-column-track mb-0" aria-hidden="true">
+                                <span class="lc-column-bar lc-column-recaudado" th:if="${porcentajeCobrado > 0}"
+                                      th:style="'--lc-value:' + ${porcentajeCobrado} + '%'"></span>
+                            </dd>
+                        </div>
+                        <div class="lc-chart-column">
+                            <dt>Pendiente</dt>
+                            <dd class="num mb-0" th:text="${#numbers.formatDecimal(deudaPendienteTotal, 1, 'NONE', 2, 'POINT') + ' BOB'}">0.00 BOB</dd>
+                            <dd class="lc-column-track mb-0" aria-hidden="true">
+                                <span class="lc-column-bar lc-column-pendiente" th:if="${porcentajePendiente > 0}"
+                                      th:style="'--lc-value:' + ${porcentajePendiente} + '%'"></span>
+                            </dd>
+                        </div>
+                    </dl>
+                </section>
+
+                <section class="lc-panel lc-chart" aria-labelledby="titulo-ocupacion">
+                    <h2 id="titulo-ocupacion" class="lc-section-title mb-3">Ocupación de casilleros</h2>
+                    <div class="lc-occupancy"
+                         th:with="ocupados=${totalCasilleros > 0 ? 100.0 * casillerosOcupados / totalCasilleros : 0}, operativos=${totalCasilleros > 0 ? 100.0 * (casillerosOcupados + casillerosDisponibles) / totalCasilleros : 0}">
+                        <div class="lc-occupancy-ring" th:classappend="${totalCasilleros == 0} ? 'lc-occupancy-empty'"
+                             th:style="'--lc-occupied:' + ${ocupados} + '%;--lc-operating:' + ${operativos} + '%'">
+                            <div class="lc-ring-label">
+                                <strong class="num" th:text="${porcentajeOcupados + '%'}">0%</strong>
+                                <span>ocupados</span>
+                            </div>
+                        </div>
+                        <dl class="lc-chart-legend mb-0">
+                            <div><dt><span class="lc-key lc-key-occupied"></span>Ocupados</dt><dd class="num" th:text="${casillerosOcupados}">0</dd></div>
+                            <div><dt><span class="lc-key lc-key-available"></span>Disponibles</dt><dd class="num" th:text="${casillerosDisponibles}">0</dd></div>
+                            <div><dt><span class="lc-key lc-key-inactive"></span>Inactivos</dt><dd class="num" th:text="${casillerosInactivos}">0</dd></div>
+                        </dl>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Cuentas por cobrar -->
+            <section class="lc-panel p-4" aria-labelledby="titulo-pendientes">
+                <div class="lc-table-toolbar">
+                    <h2 id="titulo-pendientes" class="lc-section-title mb-0">Alquileres con deuda</h2>
+                    <a th:href="@{/deudas}" class="small text-decoration-none fw-medium">Ver todos</a>
+                </div>
+
+                <div th:if="${#lists.isEmpty(alquileresPendientes)}" class="lc-empty border rounded">
+                    Sin deudas pendientes.
+                </div>
+
+                <div th:if="${!#lists.isEmpty(alquileresPendientes)}" class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead>
+                        <tr>
+                            <th scope="col">Estudiante</th>
+                            <th scope="col" class="d-none d-sm-table-cell">Casillero</th>
+                            <th scope="col" class="text-end d-none d-sm-table-cell">Pactado (BOB)</th>
+                            <th scope="col" class="text-end">Deuda (BOB)</th>
+                            <th scope="col" class="text-end">Acción</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="item : ${alquileresPendientes}">
+                            <td>
+                                <span class="fw-semibold" th:text="${item.alquiler.estudiante.nombreCompleto}">Ana Pérez</span>
+                                <div class="small text-secondary num" th:text="${item.alquiler.estudiante.codigoEstudiante}">EST-1001</div>
+                                <div class="small fw-semibold num d-sm-none" th:text="${item.alquiler.casillero.codigo}">CAS-A01</div>
+                            </td>
+                            <td class="num fw-semibold d-none d-sm-table-cell" th:text="${item.alquiler.casillero.codigo}">CAS-A01</td>
+                            <td class="text-end num d-none d-sm-table-cell" th:text="${#numbers.formatDecimal(item.importePactado, 1, 'NONE', 2, 'POINT')}">100.00</td>
+                            <td class="text-end fw-semibold num" th:text="${#numbers.formatDecimal(item.deudaPendiente, 1, 'NONE', 2, 'POINT')}">60.00</td>
+                            <td class="text-end text-nowrap">
+                                <a th:href="@{/alquileres/{id}/pagos(id=${item.alquiler.id})}" class="btn btn-outline-primary btn-sm">Cobrar</a>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+    </div>
+</div>
+
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

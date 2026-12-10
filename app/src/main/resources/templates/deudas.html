@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Consulta de deudas')}"></head>
+<body>
+<div class="lc-shell">
+    <th:block th:replace="~{fragments/layout :: sidebar('deudas')}"></th:block>
+
+    <div class="lc-workspace">
+        <main id="contenido-principal" class="lc-main">
+            <th:block th:replace="~{fragments/layout :: workspaceHeader(~{::pageHeading})}">
+            <div th:fragment="pageHeading" class="lc-page-header">
+                <h1 class="lc-page-title mb-0">Deudas</h1>
+            </div>
+            </th:block>
+
+            <div class="lc-main-inner">
+
+                <!-- Consulta por código exacto -->
+                <div class="mb-3">
+                    <form th:action="@{/deudas}" method="get" class="lc-lookup-form">
+                        <div class="lc-lookup-field">
+                            <label for="codigo" class="form-label fw-medium">Consultar estudiante por código</label>
+                            <input type="text" id="codigo" name="codigo" class="form-control num"
+                                   th:value="${codigoFiltro}" placeholder="RU, CI o EST-">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Consultar</button>
+                        <a th:if="${!#strings.isEmpty(codigoFiltro)}" th:href="@{/deudas}"
+                           class="btn btn-outline-secondary">Ver todos</a>
+                    </form>
+
+                    <div th:if="${estudianteConsultado != null}" class="mt-3 pt-3 border-top d-flex flex-wrap justify-content-between align-items-center gap-2">
+                        <div>
+                            <span class="small text-secondary d-block">Ficha consultada</span>
+                            <strong th:text="${estudianteConsultado.nombreCompleto}">Ana Pérez</strong>
+                            <span class="text-secondary num ms-1" th:text="${'(' + estudianteConsultado.codigoEstudiante + ')'}">(EST-1001)</span>
+                        </div>
+                        <span class="badge rounded-pill px-3 py-2 num"
+                              th:classappend="${resumenDeudaTotal.signum() > 0} ? 'lc-badge-ocupado' : 'lc-badge-disponible'"
+                              th:text="${resumenDeudaTotal.signum() > 0 ? 'Deuda: ' + #numbers.formatDecimal(resumenDeudaTotal, 1, 'NONE', 2, 'POINT') + ' BOB' : 'Al día (0.00 BOB)'}">
+                            Deuda: 0.00 BOB
+                        </span>
+                    </div>
+                </div>
+
+                <div th:if="${busquedaSinResultados}" class="alert alert-warning" role="alert">
+                    No se encontró ningún estudiante con el código <strong class="num" th:text="${codigoFiltro}">EST-9999</strong>.
+                </div>
+
+                <!-- Resumen financiero del alcance consultado -->
+                <div class="lc-metric-strip lc-metric-strip-summary mb-3" th:if="${!busquedaSinResultados}">
+                    <div class="row g-0">
+                        <div class="col-6 col-md-4 lc-metric-cell">
+                            <div class="lc-stat-label">Deuda pendiente</div>
+                            <div class="lc-stat-value num"><span th:text="${#numbers.formatDecimal(resumenDeudaTotal, 1, 'NONE', 2, 'POINT')}">0.00</span> BOB</div>
+                            <div class="lc-stat-hint num"
+                                 th:text="${resumenAlquileresConDeuda + ' de ' + #lists.size(resumenAlquileres) + ' alquileres'}">0 de 0 alquileres con saldo</div>
+                        </div>
+                        <div class="col-6 col-md-4 lc-metric-cell">
+                            <div class="lc-stat-label">Total abonado</div>
+                            <div class="lc-stat-value num"><span th:text="${#numbers.formatDecimal(resumenTotalPagado, 1, 'NONE', 2, 'POINT')}">0.00</span> BOB</div>
+                            <div class="lc-stat-hint num"
+                                 th:text="${'de ' + #numbers.formatDecimal(resumenTotalPactado, 1, 'NONE', 2, 'POINT') + ' pactados'}">de 0.00 BOB pactados</div>
+                        </div>
+                        <div class="col-12 col-md-4 lc-metric-cell lc-metric-cell-context">
+                            <div class="lc-stat-label">Estudiantes con deuda</div>
+                            <div class="lc-stat-value num" th:text="${resumenEstudiantesConDeuda}">0</div>
+                            <div class="lc-stat-hint num"
+                                 th:text="${'de ' + #lists.size(resumenEstudiantes)}">0 estudiantes consultados</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sección 1 (Prioritaria): Cuentas por cobrar por alquiler -->
+                <section class="lc-panel p-4 mb-4" th:if="${!busquedaSinResultados}" data-table-tools="tablaDeudasAlquiler" aria-labelledby="titulo-cuentas-alquiler">
+                    <div class="lc-table-toolbar">
+                        <div class="d-flex align-items-center gap-2">
+                            <h2 id="titulo-cuentas-alquiler" class="lc-section-title mb-0">Por alquiler</h2>
+                            <span class="lc-table-count num" data-filter-count
+                                  th:text="${#lists.size(resumenAlquileres) == 1 ? '1 registro' : #lists.size(resumenAlquileres) + ' registros'}">0 registros</span>
+                        </div>
+                        <div th:if="${!#lists.isEmpty(resumenAlquileres)}" class="lc-table-filters">
+                            <div>
+                                <label for="buscarDeudaAlquiler" class="visually-hidden">Buscar en alquileres</label>
+                                <input type="search" id="buscarDeudaAlquiler" class="form-control form-control-sm"
+                                       data-filter-search placeholder="Buscar">
+                            </div>
+                            <div>
+                                <label for="filtroEstadoDeudaAlquiler" class="visually-hidden">Filtrar por saldo</label>
+                                <select id="filtroEstadoDeudaAlquiler" class="form-select form-select-sm" data-filter-status>
+                                    <option value="TODOS">Todos</option>
+                                    <option value="CON_DEUDA">Con deuda</option>
+                                    <option value="SALDADO">Saldados</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div th:if="${#lists.isEmpty(resumenAlquileres)}" class="lc-empty border rounded">
+                        Sin alquileres para esta consulta.
+                    </div>
+
+                    <div th:if="${!#lists.isEmpty(resumenAlquileres)}" class="table-responsive">
+                        <table id="tablaDeudasAlquiler" class="table table-hover align-middle mb-0">
+                            <thead>
+                            <tr>
+                                <th scope="col">Estudiante</th>
+                                <th scope="col" class="d-none d-md-table-cell">Casillero y período</th>
+                                <th scope="col" class="d-none d-md-table-cell">Avance de pago</th>
+                                <th scope="col" class="d-none d-sm-table-cell">Estado</th>
+                                <th scope="col" class="text-end text-nowrap">Deuda (BOB)</th>
+                                <th scope="col" class="text-end">Acción</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr th:each="item : ${resumenAlquileres}"
+                                th:attr="data-status=${item.deudaPendiente.signum() > 0 ? 'CON_DEUDA' : 'SALDADO'}">
+                                <td>
+                                    <span class="fw-semibold" th:text="${item.alquiler.estudiante.nombreCompleto}">Ana Pérez</span>
+                                    <div class="small text-secondary num" th:text="${item.alquiler.estudiante.codigoEstudiante}">EST-1001</div>
+                                    <div class="small text-secondary num d-md-none mt-1">
+                                        <span class="fw-semibold text-dark" th:text="${item.alquiler.casillero.codigo}">CAS-A01</span>
+                                    </div>
+                                </td>
+                                <td class="d-none d-md-table-cell">
+                                    <span class="num fw-semibold" th:text="${item.alquiler.casillero.codigo}">CAS-A01</span>
+                                    <div class="small text-secondary num">
+                                        <span th:text="${#temporals.format(item.alquiler.fechaInicio, 'yyyy-MM-dd')}">2026-03-01</span> →
+                                        <span th:text="${#temporals.format(item.alquiler.fechaFin, 'yyyy-MM-dd')}">2026-07-31</span>
+                                    </div>
+                                </td>
+                                <td class="d-none d-md-table-cell lc-payment-progress">
+                                    <div class="d-flex justify-content-between small num mb-1">
+                                        <span class="text-secondary" th:text="${#numbers.formatDecimal(item.totalPagado, 1, 'NONE', 2, 'POINT') + ' pagado'}">40.00 pagado</span>
+                                        <span class="text-secondary" th:text="${#numbers.formatDecimal(item.importePactado, 1, 'NONE', 2, 'POINT') + ' BOB'}">100.00 BOB</span>
+                                    </div>
+                                    <div class="lc-bar-track">
+                                        <div th:class="${item.deudaPendiente.signum() > 0} ? 'lc-bar-fill-warning' : 'lc-bar-fill-success'"
+                                             th:style="'width:' + ${item.porcentajePagado()} + '%'"></div>
+                                    </div>
+                                </td>
+                                <td class="d-none d-sm-table-cell">
+                                    <span class="badge rounded-pill"
+                                          th:classappend="${item.deudaPendiente.signum() > 0} ? 'lc-badge-ocupado' : 'lc-badge-disponible'"
+                                          th:text="${item.deudaPendiente.signum() > 0 ? 'CON DEUDA' : 'SALDADO'}">CON DEUDA</span>
+                                </td>
+                                <td class="text-end fw-bold num text-nowrap"
+                                    th:classappend="${item.deudaPendiente.signum() > 0} ? 'text-dark' : 'text-secondary'">
+                                    <span th:text="${#numbers.formatDecimal(item.deudaPendiente, 1, 'NONE', 2, 'POINT')}">60.00</span>
+                                    <div class="d-sm-none mt-1">
+                                        <span class="badge rounded-pill"
+                                              th:classappend="${item.deudaPendiente.signum() > 0} ? 'lc-badge-ocupado' : 'lc-badge-disponible'"
+                                              th:text="${item.deudaPendiente.signum() > 0 ? 'CON DEUDA' : 'SALDADO'}">CON DEUDA</span>
+                                    </div>
+                                </td>
+                                <td class="text-end text-nowrap">
+                                    <a th:if="${item.deudaPendiente.signum() > 0}"
+                                       th:href="@{/alquileres/{id}/pagos(id=${item.alquiler.id})}"
+                                       class="btn btn-primary btn-sm"><span class="d-none d-sm-inline">Registrar pago</span><span class="d-sm-none">Cobrar</span></a>
+                                    <a th:if="${item.deudaPendiente.signum() == 0}"
+                                       th:href="@{/alquileres/{id}/pagos(id=${item.alquiler.id})}"
+                                       class="btn btn-outline-secondary btn-sm">Ver pagos</a>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                        <div id="tablaDeudasAlquiler-empty-filter" class="lc-empty border rounded mt-3 d-none">
+                            Ningún alquiler coincide con el filtro aplicado.
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Sección 2: Por estudiante -->
+                <section class="lc-panel p-4" th:if="${!busquedaSinResultados}" data-table-tools="tablaDeudasEstudiante" aria-labelledby="titulo-consolidado-estudiante">
+                    <div class="lc-table-toolbar">
+                        <div class="d-flex align-items-center gap-2">
+                            <h2 id="titulo-consolidado-estudiante" class="lc-section-title mb-0">Por estudiante</h2>
+                            <span class="lc-table-count num" data-filter-count
+                                  th:text="${#lists.size(resumenEstudiantes) == 1 ? '1 registro' : #lists.size(resumenEstudiantes) + ' registros'}">0 registros</span>
+                        </div>
+                        <div th:if="${!#lists.isEmpty(resumenEstudiantes) and #strings.isEmpty(codigoFiltro)}" class="lc-table-filters">
+                            <div>
+                                <label for="buscarDeudaEstudiante" class="visually-hidden">Buscar estudiante</label>
+                                <input type="search" id="buscarDeudaEstudiante" class="form-control form-control-sm"
+                                       data-filter-search placeholder="Buscar">
+                            </div>
+                            <div>
+                                <label for="filtroEstadoEstudiante" class="visually-hidden">Filtrar por estado de cuenta</label>
+                                <select id="filtroEstadoEstudiante" class="form-select form-select-sm" data-filter-status>
+                                    <option value="TODOS">Todos</option>
+                                    <option value="CON_DEUDA">Con deuda</option>
+                                    <option value="AL_DIA">Al día</option>
+                                    <option value="SIN_ALQUILER">Sin alquiler</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div th:if="${#lists.isEmpty(resumenEstudiantes)}" class="lc-empty border rounded">
+                        No hay estudiantes registrados para consultar.
+                    </div>
+
+                    <div th:if="${!#lists.isEmpty(resumenEstudiantes)}" class="table-responsive">
+                        <table id="tablaDeudasEstudiante" class="table table-hover align-middle mb-0">
+                            <thead>
+                            <tr>
+                                <th scope="col" class="d-none d-sm-table-cell">Código</th>
+                                <th scope="col">Estudiante</th>
+                                <th scope="col" class="text-end d-none d-sm-table-cell">Alquileres</th>
+                                <th scope="col" class="d-none d-sm-table-cell">Estado</th>
+                                <th scope="col" class="text-end text-nowrap">Deuda total (BOB)</th>
+                                <th scope="col" class="text-end d-none d-sm-table-cell" th:if="${#strings.isEmpty(codigoFiltro)}">Ficha</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr th:each="est : ${resumenEstudiantes}"
+                                th:attr="data-status=${est.deudaTotal.signum() > 0 ? 'CON_DEUDA' : (est.cantidadAlquileres > 0 ? 'AL_DIA' : 'SIN_ALQUILER')}">
+                                <td class="fw-semibold num d-none d-sm-table-cell" th:text="${est.estudiante.codigoEstudiante}">EST-1001</td>
+                                <td>
+                                    <span class="fw-semibold" th:text="${est.estudiante.nombreCompleto}">Ana Pérez</span>
+                                    <div class="small text-secondary num d-sm-none" th:text="${est.estudiante.codigoEstudiante}">EST-1001</div>
+                                    <div class="d-flex flex-wrap align-items-center gap-1 small text-secondary num d-sm-none mt-1">
+                                        <span th:text="${est.cantidadAlquileres == 1 ? '1 alquiler' : est.cantidadAlquileres + ' alq.'}">1 alq.</span>
+                                        <span class="badge rounded-pill"
+                                              th:classappend="${est.deudaTotal.signum() > 0} ? 'lc-badge-ocupado' : (${est.cantidadAlquileres > 0} ? 'lc-badge-disponible' : 'lc-badge-inactivo')"
+                                              th:text="${est.deudaTotal.signum() > 0 ? 'CON DEUDA' : (est.cantidadAlquileres > 0 ? 'AL DÍA' : 'SIN ALQUILER')}">AL DÍA</span>
+                                    </div>
+                                </td>
+                                <td class="text-end num d-none d-sm-table-cell" th:text="${est.cantidadAlquileres}">1</td>
+                                <td class="d-none d-sm-table-cell">
+                                    <span class="badge rounded-pill"
+                                          th:classappend="${est.deudaTotal.signum() > 0} ? 'lc-badge-ocupado' : (${est.cantidadAlquileres > 0} ? 'lc-badge-disponible' : 'lc-badge-inactivo')"
+                                          th:text="${est.deudaTotal.signum() > 0 ? 'CON DEUDA' : (est.cantidadAlquileres > 0 ? 'AL DÍA' : 'SIN ALQUILER')}">AL DÍA</span>
+                                </td>
+                                <td class="text-end fw-semibold num text-nowrap" th:text="${#numbers.formatDecimal(est.deudaTotal, 1, 'NONE', 2, 'POINT')}">0.00</td>
+                                <td class="text-end d-none d-sm-table-cell text-nowrap" th:if="${#strings.isEmpty(codigoFiltro)}">
+                                    <a th:if="${est.cantidadAlquileres > 0}"
+                                       th:href="@{/deudas(codigo=${est.estudiante.codigoEstudiante})}"
+                                       class="btn btn-outline-secondary btn-sm">Ver ficha</a>
+                                    <span th:if="${est.cantidadAlquileres == 0}" class="small text-secondary">—</span>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                        <div id="tablaDeudasEstudiante-empty-filter" class="lc-empty border rounded mt-3 d-none">
+                            Ningún estudiante coincide con el filtro aplicado.
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+</div>
+
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

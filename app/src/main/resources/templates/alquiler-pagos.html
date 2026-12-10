@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Pagos de alquiler')}"></head>
+<body>
+<div class="lc-shell">
+    <th:block th:replace="~{fragments/layout :: sidebar('alquileres')}"></th:block>
+
+    <div class="lc-workspace">
+        <main id="contenido-principal" class="lc-main">
+            <th:block th:replace="~{fragments/layout :: workspaceHeader(~{::pageHeading})}">
+            <div th:fragment="pageHeading" class="lc-page-header">
+                <div>
+                    <h1 class="lc-page-title mb-1">
+                        Pagos del alquiler #<span class="num" th:text="${alquiler.id}">1</span>
+                    </h1>
+                    <p class="lc-page-subtitle lc-rental-meta mb-0">
+                        <span class="fw-semibold text-dark" th:text="${alquiler.estudiante.nombreCompleto}">Ana Pérez</span>
+                        <span class="num" th:text="${alquiler.estudiante.codigoEstudiante}">EST-1001</span>
+                        <span class="fw-semibold num" th:text="${alquiler.casillero.codigo}">CAS-A01</span>
+                        <span class="num" th:text="${#temporals.format(alquiler.fechaInicio, 'yyyy-MM-dd') + ' – ' + #temporals.format(alquiler.fechaFin, 'yyyy-MM-dd')}">2026-03-01 – 2026-07-31</span>
+                    </p>
+                </div>
+            </div>
+            </th:block>
+
+            <div class="lc-main-inner">
+
+            <div th:if="${mensajeExito}" class="alert alert-success alert-dismissible fade show" role="alert">
+                <span th:text="${mensajeExito}">Operación completada.</span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+            </div>
+            <div th:if="${mensajeError != null and !abrirModal}" class="alert alert-danger alert-dismissible fade show" role="alert">
+                <span th:text="${mensajeError}">Error en la operación.</span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+            </div>
+
+            <div class="lc-metric-strip lc-metric-strip-summary mb-4">
+                <div class="row g-0">
+                    <div class="col-6 col-md-4 lc-metric-cell">
+                        <div class="lc-stat-label">Importe pactado</div>
+                        <div class="lc-stat-value num"><span th:text="${#numbers.formatDecimal(alquiler.importePactado, 1, 'NONE', 2, 'POINT')}">100.00</span> BOB</div>
+                    </div>
+                    <div class="col-6 col-md-4 lc-metric-cell">
+                        <div class="lc-stat-label">Total pagado</div>
+                        <div class="lc-stat-value num"><span th:text="${#numbers.formatDecimal(totalPagado, 1, 'NONE', 2, 'POINT')}">0.00</span> BOB</div>
+                    </div>
+                    <div class="col-12 col-md-4 lc-metric-cell lc-metric-cell-context">
+                        <div class="lc-stat-label">Deuda pendiente</div>
+                        <div class="lc-stat-value num"><span th:text="${#numbers.formatDecimal(deudaPendiente, 1, 'NONE', 2, 'POINT')}">100.00</span> BOB</div>
+                    </div>
+                </div>
+            </div>
+
+            <div th:if="${alquiler.estado.name() == 'FINALIZADO'}" class="alert alert-info small mb-4">
+                Alquiler finalizado.<span th:if="${deudaPendiente.signum() > 0}"> El saldo sigue disponible para cobro.</span>
+            </div>
+
+            <div th:if="${deudaPendiente.signum() == 0}" class="alert alert-success small mb-4">
+                Alquiler completamente saldado.
+            </div>
+
+            <div class="lc-panel p-4">
+                <div class="lc-table-toolbar">
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                        <h2 class="lc-section-title mb-0">Historial de pagos</h2>
+                        <span class="lc-table-count num"
+                              th:text="${#lists.size(pagos) == 1 ? '1 pago' : #lists.size(pagos) + ' pagos'}">0 pagos</span>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a th:href="@{/alquileres}" class="btn btn-outline-secondary btn-sm">Volver a alquileres</a>
+                        <button th:if="${alquiler.estado.name() == 'ACTIVO'}" type="button"
+                                class="btn btn-outline-secondary btn-sm" data-bs-toggle="modal"
+                                data-bs-target="#modalFinalizarAlquiler">Finalizar alquiler</button>
+                        <button th:if="${deudaPendiente.signum() > 0}"
+                                type="button" class="btn btn-primary btn-sm"
+                                data-bs-toggle="modal" data-bs-target="#modalPago">
+                            + Registrar pago
+                        </button>
+                    </div>
+                </div>
+
+                <div th:if="${#lists.isEmpty(pagos)}" class="lc-empty border rounded">
+                    Aún no hay pagos para este alquiler.
+                </div>
+
+                <div th:if="${!#lists.isEmpty(pagos)}" class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead>
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">Fecha y hora</th>
+                            <th scope="col">Observación</th>
+                            <th scope="col" class="text-end">Monto (BOB)</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="p : ${pagos}">
+                            <td class="num text-secondary" th:text="${p.id}">1</td>
+                            <td class="num small" th:text="${#temporals.format(p.fechaPago, 'yyyy-MM-dd HH:mm:ss')}">2026-12-10 10:00:00</td>
+                            <td class="text-secondary" th:text="${p.observacion != null ? p.observacion : '—'}">—</td>
+                            <td class="text-end fw-semibold num" th:text="${#numbers.formatDecimal(p.monto, 1, 'NONE', 2, 'POINT')}">25.50</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+    </div>
+</div>
+
+<!-- Modal Registrar Pago -->
+<div th:if="${deudaPendiente.signum() > 0}"
+     class="modal fade" id="modalPago" tabindex="-1" aria-labelledby="modalPagoLabel" aria-hidden="true"
+     th:attr="data-auto-open=${abrirModal}">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title h5 fw-semibold" id="modalPagoLabel">Registrar pago (BOB)</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <form th:action="@{/alquileres/{id}/pagos(id=${alquiler.id})}" th:object="${pagoForm}" method="post" novalidate>
+                <div class="modal-body">
+                    <div th:if="${mensajeError}" class="alert alert-danger py-2 small" role="alert" th:text="${mensajeError}"></div>
+
+                    <div class="mb-3">
+                        <label for="monto" class="form-label fw-medium">Monto en BOB</label>
+                        <input type="text" inputmode="decimal" id="monto" th:field="*{monto}"
+                               class="form-control num" th:classappend="${#fields.hasErrors('monto')} ? 'is-invalid' : ''"
+                               placeholder="Ej. 25.50" required>
+                        <div class="form-text num">Máximo: <span th:text="${#numbers.formatDecimal(deudaPendiente, 1, 'NONE', 2, 'POINT')}">100.00</span> BOB (hasta 2 decimales)</div>
+                        <div class="invalid-feedback" th:if="${#fields.hasErrors('monto')}" th:errors="*{monto}"></div>
+                    </div>
+
+                    <div class="mb-0">
+                        <label for="observacion" class="form-label fw-medium">Observación</label>
+                        <input type="text" id="observacion" th:field="*{observacion}"
+                               class="form-control" th:classappend="${#fields.hasErrors('observacion')} ? 'is-invalid' : ''"
+                               placeholder="Ej. Primera cuota en efectivo" maxlength="200">
+                        <div class="invalid-feedback" th:if="${#fields.hasErrors('observacion')}" th:errors="*{observacion}"></div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Acreditar pago</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div th:if="${alquiler.estado.name() == 'ACTIVO'}" class="modal fade" id="modalFinalizarAlquiler"
+     tabindex="-1" aria-labelledby="tituloFinalizarAlquiler" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <form th:action="@{/alquileres/{id}/finalizar(id=${alquiler.id})}" method="post" class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title h5" id="tituloFinalizarAlquiler">Finalizar alquiler</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body">
+                El casillero quedará disponible para otra asignación.
+                <span th:if="${deudaPendiente.signum() > 0}">El saldo de este alquiler seguirá disponible para cobro.</span>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="submit" class="btn btn-primary">Confirmar finalización</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>
